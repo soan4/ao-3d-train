@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.9.8</title>
+<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.9.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;background:#c6ebff;touch-action:none}#world{position:fixed;inset:0}#ui{position:fixed;top:env(safe-area-inset-top);left:0;right:0;display:flex;align-items:center;justify-content:center;padding:9px 12px;pointer-events:none}#title{background:#fffef5eb;border-radius:18px;padding:9px 14px;font-weight:900;color:#194461;box-shadow:0 4px 12px #29536522;text-align:center;font-size:clamp(14px,4vw,20px)}#msg{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:12px;right:12px;text-align:center;font-weight:800;color:#22526b;text-shadow:0 1px 2px white;pointer-events:none;font-size:clamp(13px,3.7vw,17px)}#bottom{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;display:flex;gap:9px;justify-content:center}button{border:0;border-radius:18px;font-size:17px;font-weight:900;padding:15px 16px;background:#fff;box-shadow:0 5px 0 #b5c5ca;color:#204a60;touch-action:manipulation}#run{background:#ffcc45;box-shadow:0 5px 0 #d49a19;flex:1;max-width:230px;font-size:28px}#reset{flex:0 0 auto;font-size:24px}#cameraControls{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 98px);display:flex;flex-direction:column;gap:8px;z-index:2}#cameraControls button{font-size:21px;padding:10px 12px;min-width:46px;min-height:46px;background:#fffffff0;border:1px solid #c8e1e5;box-shadow:0 3px 0 #b5c5ca}#hint{display:none!important}button:active{transform:translateY(3px);box-shadow:0 2px 0 #b5c5ca}#features{position:fixed;top:calc(env(safe-area-inset-top) + 94px);left:10px;background:#ffffffd9;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:800;color:#205165;box-shadow:0 3px 12px #33556622;pointer-events:none}#mode{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 98px);z-index:5;display:flex;gap:5px}#mode button{font-size:27px;padding:10px 12px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;min-width:56px;min-height:56px;line-height:1}#mode button.active{background:#ffcf54;color:#503700}#tools{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 88px);display:none;gap:7px;z-index:5;justify-content:center;flex-wrap:wrap}#tools button{font-size:25px;min-width:54px;min-height:54px;padding:10px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;line-height:1}#tools button.active{background:#ffce4c;color:#583800}#hint{bottom:calc(env(safe-area-inset-bottom) + 84px)}body.free #hint{bottom:calc(env(safe-area-inset-bottom) + 184px);max-width:min(68vw,260px);font-size:11px}body.free #tools{display:flex}body.free #features{display:none}body.free #mode{top:calc(env(safe-area-inset-top) + 93px)}#error{display:none;position:fixed;inset:20%;background:white;color:#ad2020;padding:20px;border-radius:15px;z-index:3}
 #missionPanel{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 142px);z-index:4;display:flex;flex-direction:column;gap:6px;max-width:185px}#missionPicker{display:flex;gap:5px}#missionPicker button{font-size:26px;padding:9px;border-radius:13px;box-shadow:0 2px 0 #b5c5ca;min-width:52px;min-height:52px;line-height:1}#missionPicker button.active{background:#ffe07c;color:#593b00}#missionProgress{background:#fffffff0;padding:8px 10px;border-radius:11px;color:#22516b;font-size:12px;font-weight:900;line-height:1.45;box-shadow:0 2px 10px #33556622}body.free #missionPanel{top:calc(env(safe-area-inset-top) + 145px)}#missionBanner{display:none;position:fixed;top:38%;left:10%;right:10%;z-index:8;text-align:center;border-radius:20px;background:#fff8d8ef;padding:18px 12px;color:#184b61;font-size:22px;font-weight:900;box-shadow:0 8px 25px #31526344;pointer-events:none}#missionBanner.show{display:block}#missionBanner small{display:block;font-size:14px;margin-top:6px}#features{display:none}@media(max-height:670px){#missionPanel{top:calc(env(safe-area-inset-top) + 132px)}#missionPicker button{padding:6px}#missionProgress{padding:5px 8px}}
@@ -249,7 +249,7 @@ body.passing-wait #drivePanel,body.passing-wait #railSignalPanel,body.passing-wa
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
 </head>
-<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.9.8</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="driveHeader"><span>🚃 あおの マスコン</span><span id="driveSpeed" aria-live="off">🚃 0%</span><span id="driveStatus" aria-live="polite">🐢</span></div><div id="cabLayout"><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコンレバー" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="leverRail"></div><div id="leverHandle">🚃</div></div><div id="leverStops"><button type="button" data-gear="2" aria-label="はやく">🚄</button><button type="button" data-gear="1" aria-label="ゆっくり">🐢</button><button type="button" data-gear="0" aria-label="とまる">🛑</button></div></div><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
+<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.9.9</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="driveHeader"><span>🚃 あおの マスコン</span><span id="driveSpeed" aria-live="off">🚃 0%</span><span id="driveStatus" aria-live="polite">🐢</span></div><div id="cabLayout"><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコンレバー" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="leverRail"></div><div id="leverHandle">🚃</div></div><div id="leverStops"><button type="button" data-gear="2" aria-label="はやく">🚄</button><button type="button" data-gear="1" aria-label="ゆっくり">🐢</button><button type="button" data-gear="0" aria-label="とまる">🛑</button></div></div><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
 <script>
 window.__aoLoaded=false;
 window.addEventListener('error',function(e){const el=document.getElementById('error');el.style.display='block';el.textContent='ゲームの読み込みエラー：'+(e.message||'通信を確認して再読み込みしてください');});
@@ -800,20 +800,85 @@ function addUnderfloorDetails(car){
  cube(car,.08,.17,.12,glassTrim,.31,.25,-.34);
  cube(car,.08,.17,.12,glassTrim,-.31,.25,.34);
  }
-function addCabCrew(car,number){
+function createUniformedDriver(){
  const driver=new THREE.Group();
- car.add(driver);
- // Driver in the leading cab, visible through the front windshield.
- driver.position.set(-.125,0,.40);
- sphere(driver,.082,crewSkin,0,.80,.03,.90,1,1);
- sphere(driver,.084,mats.black,0,.848,.00,.90,.34,1);
- cube(driver,.14,.18,.11,new THREE.MeshStandardMaterial({color:0x2f77b8,roughness:.75}),0,.65,0);
- cube(driver,.17,.05,.15,steel,0,.54,.12);
- cube(driver,.19,.10,.06,chassisMat,0,.60,.14);
- for(const x of [-.028,.028])sphere(driver,.010,mats.black,x,.813,.106,1,1,.45);
- cube(driver,.11,.012,.046,mats.black,0,.85,.078);
- driverCabCrew[number]=driver;
- 
+ driver.name='UniformedDriver';driver.position.set(-.131,.305,.446);driver.scale.setScalar(.71);
+ const cloth=(color,glow=.12)=>new THREE.MeshStandardMaterial({color,roughness:.78,emissive:color,emissiveIntensity:glow});
+ const navy=cloth(0x234664),shadow=cloth(0x162a40),shirt=cloth(0xe5edf0),glove=cloth(0xfff6e7,.24);
+ const hair=cloth(0x40302d),ink=cloth(0x27262b),gold=cloth(0xf0bc66),smile=cloth(0x985d50);
+ function oval(mat,x,y,z,rx,ry,rz){
+  return sphere(driver,1,mat,x,y,z,rx,ry,rz);
+ }
+ function limb(mat,a,b,r1,r2){
+  const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),d=end.clone().sub(start);
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),10),mat);
+  m.position.copy(start).lerp(end,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());driver.add(m);
+ }
+ function patch(mat,coords){
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(coords.flat(),3));g.computeVertexNormals();driver.add(new THREE.Mesh(g,mat));
+ }
+ // Seated figure. A slightly tapered jacket leaves room for the desk and knees.
+ oval(shadow,0,.62,-.010,.076,.051,.052);
+ for(const side of [-1,1]){
+  limb(shadow,[side*.038,.608,-.012],[side*.043,.597,.061],.032,.028);
+  limb(shadow,[side*.043,.597,.061],[side*.045,.515,.073],.028,.020);
+ }
+ const torso=new THREE.LatheGeometry([[.060,.627],[.073,.646],[.084,.734],[.087,.770],[.065,.789],[.027,.798]].map(([x,y])=>new THREE.Vector2(x,y)),18);
+ const jacket=new THREE.Mesh(torso,navy);jacket.scale.z=.69;driver.add(jacket);
+ oval(crewSkin,0,.800,.005,.030,.032,.027);
+ patch(shirt,[[-.033,.789,.037],[0,.714,.056],[.033,.789,.037]]);
+ patch(shadow,[[-.008,.782,.049],[0,.738,.059],[.008,.782,.049]]);
+ for(const side of [-1,1]){
+  const pts=[[side*.047,.786,.036],[side*.017,.750,.057],[0,.712,.058]];
+  patch(shadow,side>0?pts:pts.reverse());
+  limb(navy,[side*.073,.763,.002],[side*.092,.698,.029],.026,.023);
+  limb(navy,[side*.092,.698,.029],[side*.070,.739,.110],.023,.017);
+  limb(gold,[side*.073,.734,.099],[side*.072,.736,.103],.018,.018);
+  oval(glove,side*.068,.742,.119,.018,.013,.025);
+  oval(glove,side*.055,.749,.117,.009,.008,.012);
+ }
+ // Two short control handles extend from the desk to the gloved hands.
+ for(const side of [-1,1]){
+  limb(shadow,[side*.068,.675,.127],[side*.068,.737,.122],.004,.005);
+  limb(ink,[side*.068-.014,.737,.122],[side*.068+.014,.737,.122],.006,.006);
+ }
+ cube(driver,.025,.009,.003,gold,-.041,.751,.048);
+ oval(crewSkin,0,.865,.015,.068,.079,.060);
+ for(const side of [-1,1]){
+  oval(crewSkin,side*.064,.862,.013,.010,.016,.011);
+  oval(ink,side*.025,.874,.070,.006,.009,.004);
+  oval(shirt,side*.025-.001,.877,.073,.0018,.0024,.0015);
+  limb(hair,[side*.014,.890,.068],[side*.033,.892,.062],.0026,.0022);
+ }
+ oval(crewSkin,0,.856,.074,.008,.010,.008);
+ for(const side of [-1,1])limb(smile,[0,.839,.070],[side*.012,.842,.067],.0019,.0015);
+ oval(hair,0,.891,-.005,.069,.050,.050);
+ // Peaked cap: shaped crown, cap band, separate visor and brass badge.
+ const cap=new THREE.Mesh(new THREE.LatheGeometry([[.057,.902],[.069,.906],[.072,.919],[.082,.932],[.078,.944],[.057,.952],[0,.955]].map(([x,y])=>new THREE.Vector2(x,y)),24),navy);
+ cap.position.z=.011;cap.scale.z=.90;driver.add(cap);
+ const band=cylinder(driver,.070,.012,shadow,0,.910,.011);band.scale.z=.90;
+ oval(ink,0,.904,.064,.063,.005,.039);
+ limb(gold,[-.045,.915,.058],[0,.914,.076],.0023,.0023);
+ limb(gold,[0,.914,.076],[.045,.915,.058],.0023,.0023);
+ oval(gold,0,.930,.081,.010,.010,.003);
+ // Batch static details by material so the face and cap add few draw calls.
+ const batches=new Map();
+ for(const part of driver.children.slice()){
+  part.updateMatrix();const g=part.geometry.index?part.geometry.toNonIndexed():part.geometry.clone();g.applyMatrix4(part.matrix);
+  const batch=batches.get(part.material)||{position:[],normal:[]};
+  for(const key of ['position','normal'])batch[key].push(...g.attributes[key].array);
+  batches.set(part.material,batch);driver.remove(part);g.dispose();
+ }
+ for(const [material,batch] of batches){
+  const g=new THREE.BufferGeometry();
+  for(const key of ['position','normal'])g.setAttribute(key,new THREE.Float32BufferAttribute(batch[key],3));
+  const m=new THREE.Mesh(g,material);driver.add(m);
+ }
+ return driver;
+}
+function addCabCrew(car,number){
+ const driver=number===0?createUniformedDriver():new THREE.Group();
+ car.add(driver);driverCabCrew[number]=driver;
  const conductor=new THREE.Group();
  car.add(conductor);
  // Conductor in the rear cab, visible through the rear window.
@@ -2039,7 +2104,7 @@ function updateCabCamera(){
  camera.lookAt(cabLook);
 }
 function setCabView(enabled){
- cabView=Boolean(enabled);cabHUD.hidden=!cabView;
+ cabView=Boolean(enabled);driverCabCrew[0].visible=!cabView;cabHUD.hidden=!cabView;
  document.body.classList.toggle('cab-view',cabView);
  viewToggle.textContent=cabView?'🌍':'👀';
  viewToggle.setAttribute('aria-pressed',String(cabView));
