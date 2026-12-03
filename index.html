@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.19.0</title>
+<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.20.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;background:#c6ebff;touch-action:none}#world{position:fixed;inset:0}#ui{position:fixed;top:env(safe-area-inset-top);left:0;right:0;display:flex;align-items:center;justify-content:center;padding:9px 12px;pointer-events:none}#title{background:#fffef5eb;border-radius:18px;padding:9px 14px;font-weight:900;color:#194461;box-shadow:0 4px 12px #29536522;text-align:center;font-size:clamp(14px,4vw,20px)}#msg{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:12px;right:12px;text-align:center;font-weight:800;color:#22526b;text-shadow:0 1px 2px white;pointer-events:none;font-size:clamp(13px,3.7vw,17px)}#bottom{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;display:flex;gap:9px;justify-content:center}button{border:0;border-radius:18px;font-size:17px;font-weight:900;padding:15px 16px;background:#fff;box-shadow:0 5px 0 #b5c5ca;color:#204a60;touch-action:manipulation}#run{background:#ffcc45;box-shadow:0 5px 0 #d49a19;flex:1;max-width:230px;font-size:28px}#reset{flex:0 0 auto;font-size:24px}#cameraControls{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 98px);display:flex;flex-direction:column;gap:8px;z-index:2}#cameraControls button{font-size:21px;padding:10px 12px;min-width:46px;min-height:46px;background:#fffffff0;border:1px solid #c8e1e5;box-shadow:0 3px 0 #b5c5ca}#hint{display:none!important}button:active{transform:translateY(3px);box-shadow:0 2px 0 #b5c5ca}#features{position:fixed;top:calc(env(safe-area-inset-top) + 94px);left:10px;background:#ffffffd9;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:800;color:#205165;box-shadow:0 3px 12px #33556622;pointer-events:none}#mode{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 98px);z-index:5;display:flex;gap:5px}#mode button{font-size:27px;padding:10px 12px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;min-width:56px;min-height:56px;line-height:1}#mode button.active{background:#ffcf54;color:#503700}#tools{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 88px);display:none;gap:7px;z-index:5;justify-content:center;flex-wrap:wrap}#tools button{font-size:25px;min-width:54px;min-height:54px;padding:10px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;line-height:1}#tools button.active{background:#ffce4c;color:#583800}#hint{bottom:calc(env(safe-area-inset-bottom) + 84px)}body.free #hint{bottom:calc(env(safe-area-inset-bottom) + 184px);max-width:min(68vw,260px);font-size:11px}body.free #tools{display:flex}body.free #features{display:none}body.free #mode{top:calc(env(safe-area-inset-top) + 93px)}#error{display:none;position:fixed;inset:20%;background:white;color:#ad2020;padding:20px;border-radius:15px;z-index:3}
 #missionPanel{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 142px);z-index:4;display:flex;flex-direction:column;gap:6px;max-width:185px}#missionPicker{display:flex;gap:5px}#missionPicker button{font-size:26px;padding:9px;border-radius:13px;box-shadow:0 2px 0 #b5c5ca;min-width:52px;min-height:52px;line-height:1}#missionPicker button.active{background:#ffe07c;color:#593b00}#missionProgress{background:#fffffff0;padding:8px 10px;border-radius:11px;color:#22516b;font-size:12px;font-weight:900;line-height:1.45;box-shadow:0 2px 10px #33556622}body.free #missionPanel{top:calc(env(safe-area-inset-top) + 145px)}#missionBanner{display:none;position:fixed;top:38%;left:10%;right:10%;z-index:8;text-align:center;border-radius:20px;background:#fff8d8ef;padding:18px 12px;color:#184b61;font-size:22px;font-weight:900;box-shadow:0 8px 25px #31526344;pointer-events:none}#missionBanner.show{display:block}#missionBanner small{display:block;font-size:14px;margin-top:6px}#features{display:none}@media(max-height:670px){#missionPanel{top:calc(env(safe-area-inset-top) + 132px)}#missionPicker button{padding:6px}#missionProgress{padding:5px 8px}}
@@ -268,10 +268,37 @@ body.driving #exitDrive{width:44px;min-width:44px!important;height:44px;min-heig
 body.driving #railSignalPanel{bottom:calc(env(safe-area-inset-bottom) + 139px)}
 @media(max-height:450px){body.driving #drivePanel{max-width:340px}body.driving #masterLever{height:83px}body.driving #leverHandle{height:47px}body.driving #railSignalPanel{left:8px;transform:none;bottom:10px}}
 
+body.cab-view #ui{display:none}
+body.cab-view #drivePanel{max-width:none;left:0;right:0;bottom:0;width:auto;margin:0;padding:16px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom));border:0;border-top:6px solid #263331;border-radius:40% 6% 0 0 / 8px 6px 0 0;background:linear-gradient(174deg,#738079 0%,#4e6059 13%,#3e504b 54%,#2d3d38);box-shadow:inset 0 2px #a1a89c,inset 0 5px 8px #34493f,0 -5px 8px #0a161755}
+body.driving #cabLayout{grid-template-columns:minmax(100px,1fr) minmax(85px,.9fr) minmax(56px,.60fr);gap:9px;max-width:570px;margin:0 auto}
+body.driving #masterArea{grid-column:1;grid-row:1}
+body.driving #driveHeader{grid-column:2;grid-row:1;align-self:center;background:#23312e;border-radius:14px 14px 9px 9px;box-shadow:0 2px 1px #7e8980,inset 0 3px 5px #0a1614;padding:5px 2px}
+body.driving #speedDial{width:100%;max-width:104px}
+#speedNeedle{transform-origin:50px 49px}
+#cabRight{display:grid;justify-items:center;gap:5px}
+#cabRight .lamp{font:700 11px/18px system-ui;color:#a0ada1;background:#29332f;border:1px solid #202b26;border-radius:3px;min-width:50px;text-align:center}
+#cabRight .lamp.lit{background:#d4edbb;color:#25412b;box-shadow:inset 0 0 4px #87bc80}
+#brakeLamp.lamp.lit{background:#f2cb88;color:#563b1d}
+body.driving #driveSpeed{background:transparent;color:#d6e6cc;font-size:12px}
+body.driving #masterLever{height:144px;max-width:190px;background:linear-gradient(110deg,#585f58,#303c38 46%,#49534c);border-radius:13px 13px 9px 9px;box-shadow:inset 0 1px #8d988d,0 3px 0 #1b2823;--lever-y:62.3%}
+body.driving #leverRail{left:54%;top:8%;height:84%;width:17px;border-radius:8px;background:#141d1a;border:2px solid #717970;box-shadow:inset 2px 1px 4px #050c0a;transform:none}
+#notches{inset:7% auto 7% 6%;display:flex;flex-direction:column;align-items:start;justify-content:space-around;gap:0;font:700 10px/1 system-ui;color:#c3ccc0}
+#notches b{padding:1px 4px}
+body.driving #leverHandle{transition:top .10s ease;left:60%;top:var(--lever-y);bottom:auto;width:14px;height:23px;transform:translate(-50%,-50%) skewY(var(--shaft-tilt));border:1px solid #939c94;box-shadow:3px 4px 3px #101b16;background:linear-gradient(90deg,#677570,#bcc5bb 45%,#66746d)}
+#leverHandle::before{width:clamp(42px,13vw,78px);height:18px;top:0;transform:translate(-50%,-45%) skewY(calc(0deg - var(--shaft-tilt)));border-radius:6px;background:linear-gradient(#5d625a,#373c36 30%,#222923 72%,#414a41)}
+#leverHandle::after{display:none}
+#notchValue{display:block;text-align:center;margin-top:4px;color:#e8eddb;font:700 12px/17px system-ui}
+body.driving #railSignalPanel{bottom:calc(env(safe-area-inset-bottom) + 202px)}
+@media(max-height:480px){body.driving #masterLever{height:95px}body.driving #drivePanel{padding-top:5px}body.driving #speedDial{max-width:78px}body.driving #cabLayout{max-width:450px}body.driving #railSignalPanel{bottom:12px;left:8px}body.cab-view #railSignalPanel{bottom:132px}#notches{font-size:9px}}
+
+body.driving #leverHandle{height:30px;width:13px;transform:translate(-50%,-37%) rotate(-22deg);border-radius:4px}
+#leverHandle::before{left:5px;top:-2px;height:17px;transform:translate(-50%,-35%) rotate(22deg);background:linear-gradient(#5d665e,#303a33 42%,#222923 75%,#474f48);box-shadow:inset 0 2px #81867a,0 3px 3px #131c1888}
+#leverHandle::after{display:block;width:7px;height:7px;left:2px;bottom:2px}
+
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
 </head>
-<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.19.0</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 62"><path d="M4 56a47 47 0 1 1 92 0Z" fill="#192627" stroke="#85938d" stroke-width="2"/><path d="M14 46a37 37 0 0 1 72 0" fill="none" stroke="#c8d6c8" stroke-width="3" stroke-dasharray="2 5"/><text x="50" y="29" fill="#c3d6c9" font-size="9" text-anchor="middle">速度</text><path id="speedNeedle" d="M49 49 50 13 52 49Z" fill="#ffb075"/><circle cx="50" cy="48" r="4" fill="#c3cdc5"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b>停止</b><b>低速</b><b>高速</b></div><div id="leverRail"></div><div id="leverHandle"></div></div></div><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
+<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.20.0</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 94"><circle cx="50" cy="49" r="46" fill="#172421" stroke="#839184" stroke-width="2"/><path d="M21.4 65.5L15.4 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">0</text><path d="M15.2 58.3L11.4 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M17.0 49.0L10.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M15.2 39.7L11.4 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M21.4 32.5L15.4 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">20</text><path d="M24.5 23.5L21.7 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M33.5 20.4L30.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M40.7 14.2L39.6 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M50.0 16.0L50.0 9.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="50.0" y="26.0" fill="#e7e9db" text-anchor="middle" font-size="9">40</text><path d="M59.3 14.2L60.4 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M66.5 20.4L70.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M75.5 23.5L78.3 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 32.5L84.6 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">60</text><path d="M84.8 39.7L88.6 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M83.0 49.0L90.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M84.8 58.3L88.6 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 65.5L84.6 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">80</text><text x="50" y="72" fill="#cad8c9" font-size="8" text-anchor="middle">km/h</text><path id="speedNeedle" d="M48 52 50 11 52 52Z" fill="#ffb776"/><circle cx="50" cy="49" r="4" fill="#a2aea1"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b data-notch="-3">B3</b><b data-notch="-2">B2</b><b data-notch="-1">B1</b><b data-notch="0">N</b><b data-notch="1">P1</b><b data-notch="2">P2</b><b data-notch="3">P3</b></div><div id="leverRail"></div><div id="leverHandle"></div></div><output id="notchValue">P1 力行</output></div><div id="cabRight"><span class="lamp" id="doorLamp">戸閉</span><span class="lamp" id="brakeLamp">制動</span><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
 <script>
 window.__aoLoaded=false;
 window.addEventListener('error',function(e){const el=document.getElementById('error');el.style.display='block';el.textContent='ゲームの読み込みエラー：'+(e.message||'通信を確認して再読み込みしてください');});
@@ -1699,61 +1726,51 @@ function updateRunButton(){
 }
 const driveStatus=document.getElementById('driveStatus');
 const driveSpeed=document.getElementById('driveSpeed');
-const targetSpeeds=[0,1.7,2.75];
+const lineSpeed=2.75;
 const acceleration=0.95,braking=2.25,stationBraking=2.8;
 function approachSpeed(current,target,dt){
  const rate=target>current?acceleration*(.40+.60*motionEase(current/.45))*(.65+.35*motionEase((target-current)/.45)):braking;
  return current+Math.sign(target-current)*Math.min(Math.abs(target-current),rate*dt);
 }
-function setDriveStatus(value){if(driveStatus.textContent!==value)driveStatus.textContent=value;}
-function refreshSpeedDisplay(){
- const speedText=Math.round(currentSpeed/targetSpeeds[2]*100)+'%';if(driveSpeed.textContent!==speedText)driveSpeed.textContent=speedText;
- const ratio=THREE.MathUtils.clamp(currentSpeed/targetSpeeds[2],0,1),slow=targetSpeeds[1]/targetSpeeds[2];
- const position=ratio<slow?ratio/slow:1+(ratio-slow)/(1-slow);
- leverHandle.style.setProperty('--lever-angle',((leverPointerId===null?position:driveGear)-1)*49+'deg');
- speedNeedle.style.transform='rotate('+(-78+156*ratio)+'deg)';
- if(!playing)return;
- if(missionWait>0)setDriveStatus('🚉');
- else if(driveGear===0)setDriveStatus('🛑');
- else if(currentSpeed<targetSpeeds[driveGear]-.12)setDriveStatus('⬆️');
- else if(currentSpeed>targetSpeeds[driveGear]+.12)setDriveStatus('⬇️');
- else setDriveStatus(driveGear===1?'🐢':'🚄');
+const masterLever=document.getElementById('masterLever'),leverHandle=document.getElementById('leverHandle');
+const speedNeedle=document.getElementById('speedNeedle'),notchDisplay=document.getElementById('notchValue');
+const doorLamp=document.getElementById('doorLamp'),brakeLamp=document.getElementById('brakeLamp');
+let leverPointerId=null,brakeDemand=0;
+function notchName(n){return n===0?'N':(n>0?'P':'B')+Math.abs(n);}
+function notchAction(n){return n===0?'惰行':n>0?'力行':'制動';}
+function setDriveGear(n){
+ driveGear=THREE.MathUtils.clamp(Math.round(n),-3,3);
+ const name=notchName(driveGear),action=notchAction(driveGear);
+ masterLever.setAttribute('aria-valuenow',driveGear);
+ masterLever.setAttribute('aria-valuetext',name+' '+action);
+ masterLever.style.setProperty('--lever-y',(13+74*(driveGear+3)/6)+'%');
+ masterLever.style.setProperty('--shaft-tilt',(-38-driveGear*9)+'deg');
+ notchDisplay.textContent=name+' '+action;
+ masterLever.querySelectorAll('[data-notch]').forEach(label=>label.classList.toggle('on',Number(label.dataset.notch)===driveGear));
 }
-const masterLever=document.getElementById('masterLever');
-const leverHandle=document.getElementById('leverHandle');
-const leverLabels=['とまる','ゆっくり','はやく'];
-const speedNeedle=document.getElementById('speedNeedle');
-let leverPointerId=null;
-function setDriveGear(gear){
- driveGear=Math.max(0,Math.min(2,gear));
- masterLever.setAttribute('aria-valuenow',String(driveGear));
- masterLever.setAttribute('aria-valuetext',leverLabels[driveGear]);
- document.querySelectorAll('#notches b').forEach((label,i)=>label.classList.toggle('on',i===driveGear));
- driveStatus.textContent=driveGear===0?'🛑':driveGear===1?'🐢':'🚄';
- if(playing&&missionWait===0)msg.textContent=driveGear===0?'🛑 とまったよ！':driveGear===1?'🚃 ゆっくり しんこう！':'🚄 スピードアップ！';
-}
-function leverGearFromX(clientX){
+function changeNotchAt(y){
  const r=masterLever.getBoundingClientRect();
- const fraction=(clientX-r.left)/Math.max(1,r.width);
- return fraction<1/3?0:fraction<2/3?1:2;
+ setDriveGear(((y-r.top)/r.height-.13)/.74*6-3);
 }
 masterLever.addEventListener('pointerdown',e=>{
  if(leverPointerId!==null||e.button!==0)return;
- e.preventDefault();leverPointerId=e.pointerId;
- masterLever.setPointerCapture(e.pointerId);setDriveGear(leverGearFromX(e.clientX));
+ e.preventDefault();leverPointerId=e.pointerId;masterLever.setPointerCapture(e.pointerId);changeNotchAt(e.clientY);
 });
-masterLever.addEventListener('pointermove',e=>{
- if(e.pointerId===leverPointerId){e.preventDefault();setDriveGear(leverGearFromX(e.clientX));}
-});
-function endLeverGesture(e){if(e.pointerId===leverPointerId)leverPointerId=null;}
-masterLever.addEventListener('pointerup',endLeverGesture);
-masterLever.addEventListener('pointercancel',endLeverGesture);
-masterLever.addEventListener('lostpointercapture',endLeverGesture);
+masterLever.addEventListener('pointermove',e=>{if(e.pointerId===leverPointerId){e.preventDefault();changeNotchAt(e.clientY);}});
+function releaseNotch(e){if(e.pointerId===leverPointerId)leverPointerId=null;}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])masterLever.addEventListener(event,releaseNotch);
 masterLever.addEventListener('keydown',e=>{
- if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();setDriveGear(driveGear+1)}
- if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();setDriveGear(driveGear-1)}
+ const step={ArrowUp:-1,ArrowDown:1,ArrowRight:1,ArrowLeft:-1}[e.key];
+ if(step!==undefined){e.preventDefault();setDriveGear(driveGear+step);}
+ else if(e.key==='Home'||e.key==='End'){e.preventDefault();setDriveGear(e.key==='Home'?-3:3);}
 });
-
+function refreshSpeedDisplay(){
+ const ratio=THREE.MathUtils.clamp(currentSpeed/lineSpeed,0,1);
+ driveSpeed.textContent=Math.round(ratio*80)+' km/h';
+ speedNeedle.style.transform='rotate('+(-120+240*ratio)+'deg)';
+ doorLamp.classList.toggle('lit',doorOpening<.02);
+ brakeLamp.classList.toggle('lit',driveGear<0||missionWait>0||!!waitingRailSignal||brakeDemand>.04);
+}
 document.getElementById('exitDrive').onclick=(e)=>{if(e?.isTrusted){askBeforeReset('うんてんを やめる？',()=>document.getElementById('exitDrive').click());return;}
  setCabView(false);playing=false;currentSpeed=0;courseCleared=false;hideBoarding();resetPuzzleRoute();placeTrain();resetMissionState();setDriveGear(1);updateRunButton();updateRouteReady();refreshSpeedDisplay();msg.textContent='🛤️ せんろを つくろう！';
 };
@@ -1838,7 +1855,7 @@ function installFreeRoute(steps,freshSignals=false){
  buildRailSignals(steps,freshSignals);
  if((!passingPlan||passingPlan.phase==='ready')&&followingHead===null)passingPlan=findPassingPlan(steps,stepBounds);
 }
-function beginBranchWait(stop){branchWait=stop;currentSpeed=0;setDriveGear(0);document.body.classList.add('branch-wait');const drawer=document.getElementById('settingsDrawer');if(!drawer.hidden)document.getElementById('settingsToggle').click();focusBranchView();showBranchPreview(freeTracks.get(stop.k));renderBranchWait();challengeHint('↔','どっちに すすむ？');}
+function beginBranchWait(stop){branchWait=stop;currentSpeed=0;setDriveGear(-3);document.body.classList.add('branch-wait');const drawer=document.getElementById('settingsDrawer');if(!drawer.hidden)document.getElementById('settingsToggle').click();focusBranchView();showBranchPreview(freeTracks.get(stop.k));renderBranchWait();challengeHint('↔','どっちに すすむ？');}
 // Coordinate the exit turnout of an existing passing loop when the driver chooses its other track.
 function branchRouteChoice(stop,choice,previous){
  const t=freeTracks.get(stop.k),st=previous[stop.index],changes=new Map();
@@ -2094,7 +2111,7 @@ function renderTransfer(){
 }
 function beginTransfer(phase,loc){
  const slots=phase==='load'?[0,1,2]:[...aboardSlots].sort((a,b)=>a-b);const chosen=phase==='stop'?slots.slice(0,1):slots;
- transfer={phase,loc,slots:chosen,left:chosen.length,anim:null,side:transferSide(loc),age:0,goalDelay:0,departTime:null};currentSpeed=0;setDriveGear(0);setCabView(false);setDoorOpening(0);
+ transfer={phase,loc,slots:chosen,left:chosen.length,anim:null,side:transferSide(loc),age:0,goalDelay:0,departTime:null};currentSpeed=0;setDriveGear(-3);setCabView(false);setDoorOpening(0);
  document.body.classList.add('transferring');transferPanel.hidden=false;transferTargets.hidden=false;transferToys.visible=true;const model=loc?(loc.x===0&&loc.y===3?startStation:freeDecor.get(key(loc.x,loc.y))?.model):null;for(const o of model?.userData.transferHide||[]){transferHidden.push([o,o.visible]);o.visible=false;}focusTransfer();renderTransfer();if(chosen.length===0){if(phase==='goal')finishTransfer();else transfer.departTime=0;}
 }
 function tapTransfer(i,from){const t=transfer;if(!t||t.age<.48||t.anim||t.left===0||!t.slots.includes(i))return;if(t.phase==='load'?aboardSlots.has(i):!aboardSlots.has(i))return;
@@ -2208,7 +2225,7 @@ function updateRailSignals(){
  for(const s of railSignals){const red=railSignalRed(s,lead,followingHead)||(passingPlan?.phase==='waiting'||passingPlan?.phase==='moving')&&s.stopAt>=lead-.02;s.red.material=red?railRedOn:railRedOff;s.green.material=red?railGreenOff:railGreenOn;}
  if(waitingRailSignal&&(!playing||!waitingRailSignal.manualHold)){
   const resume=playing&&!waitingRailSignal.manualHold;waitingRailSignal=null;railSignalPanel.hidden=true;
-  if(resume&&driveGear!==0)departureBell();
+  if(resume&&driveGear>0)departureBell();
  }
  if(!playing)railSignalPanel.hidden=true;
 }
@@ -2242,7 +2259,7 @@ function prepareMission(){
 }
 function onStationStop(){
  const stop=missionStops[missionNext];if(!stop)return;
- if(gameMode==='puzzle'){missionProps.visible=false;setDriveGear(0);missionNext++;beginTransfer('stop',stop);return;}
+ if(gameMode==='puzzle'){missionProps.visible=false;setDriveGear(-3);missionNext++;beginTransfer('stop',stop);return;}
  boardingClock=0;missionWait=missionType==='passenger'?4.5:2.5;missionLoaded=false;missionProps.visible=false;updateMissionVisual();if(missionType==='passenger')setupBoarding();
  const label=missionType==='cargo'?'📦 にもつを つみこみ！':'🧒 ドアが あいて のりこむよ！';
  showMissionBanner(missionType==='cargo'?'🚉 📦':'🚉 🧒',label,2);
@@ -2280,6 +2297,36 @@ let cabView=false;
 const viewToggle=document.getElementById('viewToggle');
 const cabEye=new THREE.Vector3();
 const cabLook=new THREE.Vector3();
+const dashShell=new THREE.Group();scene.add(dashShell);dashShell.visible=false;
+const deskPaint=new THREE.MeshStandardMaterial({color:0x596e63,emissive:0x17221c,roughness:.86});
+const deskRubber=new THREE.MeshStandardMaterial({color:0x303b36,roughness:.92});
+const shelf=cube(dashShell,1,.055,.18,deskPaint,0,0,0);
+const lip=cube(dashShell,1,.014,.022,deskRubber,0,.031,-.080);
+const cabSurround=new THREE.Group();scene.add(cabSurround);cabSurround.visible=false;
+const liner=new THREE.MeshStandardMaterial({color:0xa9aea0,emissive:0x242822,roughness:.92});
+const trim=new THREE.MeshStandardMaterial({color:0x52605a,roughness:.68});
+function cabTrim(w,h,d,mat,x,y,z){
+ const part=cube(cabSurround,w,h,d,mat,x,y,z);part.castShadow=false;return part;
+}
+// Windshield header, driver's roller blind and recessed rubber glazing channels.
+cabTrim(.70,.035,.04,liner,0,.156,-.23);
+cabTrim(.66,.006,.015,deskRubber,0,.136,-.215);
+cabTrim(.116,.012,.018,trim,-.019,.128,-.222);
+cabTrim(.107,.021,.004,liner,-.019,.115,-.224);
+cabTrim(.109,.003,.006,trim,-.019,.105,-.223);
+for(const side of [-1,1]){
+ const jamb=cabTrim(.012,.36,.029,liner,side*.115,-.012,-.249);jamb.rotation.z=side*.038;
+ const bead=cabTrim(.005,.36,.009,deskRubber,side*.107,-.012,-.237);bead.rotation.z=side*.038;
+}
+for(const part of [shelf,lip])part.castShadow=false;
+function positionDesk(){
+ cabSurround.position.copy(camera.position);cabSurround.quaternion.copy(camera.quaternion);
+ cabSurround.scale.set(.44*Math.max(.62,Math.min(2.4,camera.aspect/.68)),.44,.44);
+ const height=.32*Math.tan(camera.fov*Math.PI/360);
+ dashShell.quaternion.copy(camera.quaternion);
+ dashShell.position.set(0,-height*.83-.018,-.32).multiplyScalar(.35).applyQuaternion(camera.quaternion).add(camera.position);
+ dashShell.scale.set(.35*2*height*camera.aspect*1.4,.35,.35);
+}
 function updateCabCamera(){
  if(!cabView)return;
 
@@ -2287,12 +2334,12 @@ function updateCabCamera(){
  lead.updateMatrixWorld(true);
  lead.localToWorld(cabEye.set(0,bodyY(.84),.76));
  lead.localToWorld(cabLook.set(0,bodyY(.76),6));
- if(importedLead?.active){importedLead.eye.getWorldPosition(cabEye);lead.localToWorld(cabLook.set(0,.58,6));}
+ if(importedLead?.active){importedLead.eye.localToWorld(cabEye.set(0,.004,-.036));lead.localToWorld(cabLook.set(0,.58,6));}
  camera.position.copy(cabEye);if(soundEnabled&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)camera.position.y+=railPulse*.009;
- camera.lookAt(cabLook);
+ camera.lookAt(cabLook);positionDesk();
 }
 function setCabView(enabled){
- cabView=Boolean(enabled);driverCabCrew[0].visible=!cabView;
+ cabView=Boolean(enabled);dashShell.visible=cabSurround.visible=cabView;driverCabCrew[0].visible=!cabView;
  document.body.classList.toggle('cab-view',cabView);
  viewToggle.textContent=cabView?'🌍':'👀';
  viewToggle.setAttribute('aria-pressed',String(cabView));
@@ -2798,7 +2845,7 @@ function animate(now){
  if(bannerTime>0){bannerTime-=dt;if(bannerTime<=0)bannerEl.classList.remove('show')}
 
  if(playing){
-  elapsed+=dt;
+  elapsed+=dt;brakeDemand=0;
   if(transfer){currentSpeed=0;tickTransfer(dt);}
   else if(branchWait){currentSpeed=0;}
   else if(passingPlan?.phase==='waiting'||passingPlan?.phase==='moving'){currentSpeed=0;}
@@ -2808,7 +2855,7 @@ function animate(now){
    missionWait=Math.max(0,missionWait-dt);boardingClock+=dt;updateBoarding(boardingClock);
    if(missionWait===0){missionLoaded=true;updateMissionVisual();hideBoarding();departureBell();progressEl.textContent='③ '+(missionType==='passenger'?'🧒 おきゃくさんを のせた！':'📦 にもつを つんだ！')+' ゴールへ！';msg.textContent='🚃 ドアが しまった！ しゅっぱつ！';}
   }else{
-   let target=targetSpeeds[driveGear];
+   let speedLimit=lineSpeed;
    const stationStop=missionNext<missionStops.length?missionStops[missionNext].s:null;
    const nextBranch=branchStops.find(b=>!branchPassed.has(b.index)&&b.s>=startDistance+distanceTravelled-.02);
    const atBranch=!!nextBranch&&(stationStop===null||nextBranch.s<stationStop);
@@ -2821,11 +2868,12 @@ function animate(now){
    if(nextStop!==null){
     const remaining=Math.max(0,nextStop-(startDistance+distanceTravelled));
     // Slow down automatically before the intermediate platform.
-    target=Math.min(target,Math.sqrt(2*stationBraking*remaining));
+    speedLimit=Math.min(speedLimit,Math.sqrt(2*stationBraking*remaining));
    }
-   currentSpeed=approachSpeed(currentSpeed,target,dt);
-   // Only snap to zero when braking to a full stop, never while starting.
-   if(target===0&&currentSpeed<.015)currentSpeed=0;
+   const commandedRate=driveGear>0?(.33*driveGear)*(1-.22*currentSpeed/lineSpeed):driveGear<0?.78*driveGear:-.045;
+   const manualSpeed=THREE.MathUtils.clamp(currentSpeed+commandedRate*dt,0,lineSpeed);
+   brakeDemand=Math.max(0,manualSpeed-speedLimit)/Math.max(dt,.001);
+   currentSpeed=Math.min(manualSpeed,Math.max(speedLimit,currentSpeed-stationBraking*dt));
    let advance=currentSpeed*dt;
    if(nextStop!==null){
     const remaining=Math.max(0,nextStop-(startDistance+distanceTravelled));
