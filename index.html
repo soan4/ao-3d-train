@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.25.0</title>
+<meta name="theme-color" content="#d9f3ff"><title>あおの3Dおとどけでんしゃ Ver.3.26.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;background:#c6ebff;touch-action:none}#world{position:fixed;inset:0}#ui{position:fixed;top:env(safe-area-inset-top);left:0;right:0;display:flex;align-items:center;justify-content:center;padding:9px 12px;pointer-events:none}#title{background:#fffef5eb;border-radius:18px;padding:9px 14px;font-weight:900;color:#194461;box-shadow:0 4px 12px #29536522;text-align:center;font-size:clamp(14px,4vw,20px)}#msg{position:fixed;top:calc(env(safe-area-inset-top) + 62px);left:12px;right:12px;text-align:center;font-weight:800;color:#22526b;text-shadow:0 1px 2px white;pointer-events:none;font-size:clamp(13px,3.7vw,17px)}#bottom{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;display:flex;gap:9px;justify-content:center}button{border:0;border-radius:18px;font-size:17px;font-weight:900;padding:15px 16px;background:#fff;box-shadow:0 5px 0 #b5c5ca;color:#204a60;touch-action:manipulation}#run{background:#ffcc45;box-shadow:0 5px 0 #d49a19;flex:1;max-width:230px;font-size:28px}#reset{flex:0 0 auto;font-size:24px}#cameraControls{position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 98px);display:flex;flex-direction:column;gap:8px;z-index:2}#cameraControls button{font-size:21px;padding:10px 12px;min-width:46px;min-height:46px;background:#fffffff0;border:1px solid #c8e1e5;box-shadow:0 3px 0 #b5c5ca}#hint{display:none!important}button:active{transform:translateY(3px);box-shadow:0 2px 0 #b5c5ca}#features{position:fixed;top:calc(env(safe-area-inset-top) + 94px);left:10px;background:#ffffffd9;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:800;color:#205165;box-shadow:0 3px 12px #33556622;pointer-events:none}#mode{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 98px);z-index:5;display:flex;gap:5px}#mode button{font-size:27px;padding:10px 12px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;min-width:56px;min-height:56px;line-height:1}#mode button.active{background:#ffcf54;color:#503700}#tools{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 88px);display:none;gap:7px;z-index:5;justify-content:center;flex-wrap:wrap}#tools button{font-size:25px;min-width:54px;min-height:54px;padding:10px;border-radius:14px;box-shadow:0 3px 0 #b5c5ca;line-height:1}#tools button.active{background:#ffce4c;color:#583800}#hint{bottom:calc(env(safe-area-inset-bottom) + 84px)}body.free #hint{bottom:calc(env(safe-area-inset-bottom) + 184px);max-width:min(68vw,260px);font-size:11px}body.free #tools{display:flex}body.free #features{display:none}body.free #mode{top:calc(env(safe-area-inset-top) + 93px)}#error{display:none;position:fixed;inset:20%;background:white;color:#ad2020;padding:20px;border-radius:15px;z-index:3}
 #missionPanel{position:fixed;left:10px;top:calc(env(safe-area-inset-top) + 142px);z-index:4;display:flex;flex-direction:column;gap:6px;max-width:185px}#missionPicker{display:flex;gap:5px}#missionPicker button{font-size:26px;padding:9px;border-radius:13px;box-shadow:0 2px 0 #b5c5ca;min-width:52px;min-height:52px;line-height:1}#missionPicker button.active{background:#ffe07c;color:#593b00}#missionProgress{background:#fffffff0;padding:8px 10px;border-radius:11px;color:#22516b;font-size:12px;font-weight:900;line-height:1.45;box-shadow:0 2px 10px #33556622}body.free #missionPanel{top:calc(env(safe-area-inset-top) + 145px)}#missionBanner{display:none;position:fixed;top:38%;left:10%;right:10%;z-index:8;text-align:center;border-radius:20px;background:#fff8d8ef;padding:18px 12px;color:#184b61;font-size:22px;font-weight:900;box-shadow:0 8px 25px #31526344;pointer-events:none}#missionBanner.show{display:block}#missionBanner small{display:block;font-size:14px;margin-top:6px}#features{display:none}@media(max-height:670px){#missionPanel{top:calc(env(safe-area-inset-top) + 132px)}#missionPicker button{padding:6px}#missionProgress{padding:5px 8px}}
@@ -318,7 +318,7 @@ body.driving #exitDrive:focus-visible{outline:3px solid #f7faf2;outline-offset:2
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
 </head>
-<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.25.0</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 94"><circle cx="50" cy="49" r="46" fill="#172421" stroke="#839184" stroke-width="2"/><path d="M21.4 65.5L15.4 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">0</text><path d="M15.2 58.3L11.4 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M17.0 49.0L10.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M15.2 39.7L11.4 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M21.4 32.5L15.4 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">20</text><path d="M24.5 23.5L21.7 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M33.5 20.4L30.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M40.7 14.2L39.6 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M50.0 16.0L50.0 9.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="50.0" y="26.0" fill="#e7e9db" text-anchor="middle" font-size="9">40</text><path d="M59.3 14.2L60.4 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M66.5 20.4L70.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M75.5 23.5L78.3 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 32.5L84.6 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">60</text><path d="M84.8 39.7L88.6 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M83.0 49.0L90.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M84.8 58.3L88.6 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 65.5L84.6 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">80</text><text x="50" y="72" fill="#cad8c9" font-size="8" text-anchor="middle">km/h</text><path id="speedNeedle" d="M48 52 50 11 52 52Z" fill="#ffb776"/><circle cx="50" cy="49" r="4" fill="#a2aea1"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b data-notch="-3">B3</b><b data-notch="-2">B2</b><b data-notch="-1">B1</b><b data-notch="0">N</b><b data-notch="1">P1</b><b data-notch="2">P2</b><b data-notch="3">P3</b></div><div id="leverRail"></div><div id="leverHandle"></div></div><output id="notchValue">P1 力行</output></div><div id="cabRight"><span class="lamp" id="doorLamp">戸閉</span><span class="lamp" id="brakeLamp">制動</span><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
+<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.26.0</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 94"><circle cx="50" cy="49" r="46" fill="#172421" stroke="#839184" stroke-width="2"/><path d="M21.4 65.5L15.4 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">0</text><path d="M15.2 58.3L11.4 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M17.0 49.0L10.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M15.2 39.7L11.4 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M21.4 32.5L15.4 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">20</text><path d="M24.5 23.5L21.7 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M33.5 20.4L30.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M40.7 14.2L39.6 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M50.0 16.0L50.0 9.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="50.0" y="26.0" fill="#e7e9db" text-anchor="middle" font-size="9">40</text><path d="M59.3 14.2L60.4 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M66.5 20.4L70.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M75.5 23.5L78.3 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 32.5L84.6 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">60</text><path d="M84.8 39.7L88.6 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M83.0 49.0L90.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M84.8 58.3L88.6 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 65.5L84.6 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">80</text><text x="50" y="72" fill="#cad8c9" font-size="8" text-anchor="middle">km/h</text><path id="speedNeedle" d="M48 52 50 11 52 52Z" fill="#ffb776"/><circle cx="50" cy="49" r="4" fill="#a2aea1"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b data-notch="-3">B3</b><b data-notch="-2">B2</b><b data-notch="-1">B1</b><b data-notch="0">N</b><b data-notch="1">P1</b><b data-notch="2">P2</b><b data-notch="3">P3</b></div><div id="leverRail"></div><div id="leverHandle"></div></div><output id="notchValue">P1 力行</output></div><div id="cabRight"><span class="lamp" id="doorLamp">戸閉</span><span class="lamp" id="brakeLamp">制動</span><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
 <script>
 window.__aoLoaded=false;
 window.addEventListener('error',function(e){const el=document.getElementById('error');el.style.display='block';el.textContent='ゲームの読み込みエラー：'+(e.message||'通信を確認して再読み込みしてください');});
@@ -574,7 +574,13 @@ function scenicTree(x,z,scale=1){
  g.position.set(x,-.62,z);g.scale.setScalar(scale);scene.add(g);
  cylinder(g,.095,.83,mats.wood,0,.42,0);
  const leaves=[];
- for(let i=0;i<5;i++){
+ if(ambientTrees.length%3===1){
+  for(let i=0;i<3;i++){
+   const crown=new THREE.Mesh(new THREE.ConeGeometry(.49-i*.095,.76-i*.09,9),leafMats[i]);
+   crown.position.y=.79+i*.33;crown.rotation.y=i*.43;crown.castShadow=crown.receiveShadow=true;
+   g.add(crown);leaves.push(crown);
+  }
+ }else for(let i=0;i<5;i++){
   const a=i*2.4;
   const leaf=new THREE.Mesh(new THREE.SphereGeometry(i===0?.46:.34,14,10),leafMats[i%3]);
   leaf.position.set(i===0?0:Math.cos(a)*.24,i===0?1.21:.93+(.08*(i%2)),i===0?0:Math.sin(a)*.24);
@@ -642,7 +648,14 @@ function buildLivingHouse(model,scale=1,baseY=.15){
  const walker=makeAmbientPerson([0x4b96d2,0xe0a24d,0x6eb658][ambientHouses.length%3]);walker.g.scale.setScalar(.70);walker.g.visible=false;h.add(walker.g);
  const now=performance.now();const ref={g:h,walker,door,lit:true,nextLight:now+7000+Math.random()*12000,nextWalk:now+3000+Math.random()*6500,walkActive:false,walkStart:0,walkDur:0,windowMats,walkBaseY:.04,walkBaseZ:.37,walkSpan:.31,ownMats};ambientHouses.push(ref);return ref;
 }
-function addAmbientHouse(x,z){const g=new THREE.Group();g.position.set(x*1.25,-.62,z*1.25);scene.add(g);buildLivingHouse(g,1.35,0);}
+function addAmbientHouse(x,z){const g=new THREE.Group();g.position.set(x*1.25,-.62,z*1.25);scene.add(g);const home=buildLivingHouse(g,1.35,0);
+ // The porch faces the railway. Keep the middle clear for the animated resident.
+ g.rotation.y=Math.atan2(-x,-z);
+ for(const dx of [-.305,.305]){
+  cube(home.g,.18,.078,.10,mats.wood,dx,.247,.418);
+  for(const offset of [-.052,0,.052])ambientBall(home.g,.032,leafMats[1],dx+offset,.303,.425);
+ }
+ cube(home.g,.39,.036,.21,houseRoof,0,.505,.436).rotation.x=.14;}
 function attachBoardHouseLife(model){return buildLivingHouse(model,.88,.15);}
 
 // Allocate a fixed small population across the entire board, not by tile hash.
@@ -717,6 +730,140 @@ const houseRoof=new THREE.MeshStandardMaterial({color:0xd66b4c,roughness:.7});
 const roadShoulder=new THREE.MeshStandardMaterial({color:0x87908c,roughness:1});
 for(const [x,z] of [[-8,-1],[8,0],[1,-8]])addAmbientHouse(x,z);
 
+
+function bakeScenicParts(frame){
+ frame.updateMatrixWorld(true);
+ const xyz=[],normals=[],rgb=[],v=new THREE.Vector3(),normalMatrix=new THREE.Matrix3();
+ frame.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const geo=mesh.geometry,p=geo.attributes.position,n=geo.attributes.normal,col=mesh.material.color;
+  normalMatrix.getNormalMatrix(mesh.matrixWorld);
+  for(let j=0;j<(geo.index?.count??p.count);j++){
+   const i=geo.index?geo.index.getX(j):j;
+   v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);xyz.push(v.x,v.y,v.z);
+   v.fromBufferAttribute(n,i).applyNormalMatrix(normalMatrix);normals.push(v.x,v.y,v.z);
+   rgb.push(col.r,col.g,col.b);
+  }
+  disposeGeometry(mesh);
+ });
+ const geo=new THREE.BufferGeometry();
+ for(const [name,data] of [['position',xyz],['normal',normals],['color',rgb]])geo.setAttribute(name,new THREE.Float32BufferAttribute(data,3));
+ sharedToyGeometry.add(geo);return geo;
+}
+// Small dioramas share the miniature railway's scale and sit on the outer ground.
+const scenicPaint=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.83});
+const palette={cream:0xffe7bc,teal:0x326c6a,clay:0xca674e,navy:0x38566a,oak:0xab7951,
+ brass:0xf0bd64,paving:0xd8cbb0,soil:0x996d49,grass:0x98b970,leaf:0x669550,berry:0xc94735};
+const colors=Object.fromEntries(Object.entries(palette).map(([key,color])=>[key,new THREE.MeshStandardMaterial({color})]));
+const scenerySites=[];
+function installScenery(name,x,z,angle,build){
+ const parts=new THREE.Group();build(parts);
+ const mesh=new THREE.Mesh(bakeScenicParts(parts),scenicPaint);
+ mesh.name=name;mesh.castShadow=mesh.receiveShadow=true;
+ mesh.position.set(x,-.62,z);mesh.rotation.y=angle;scene.add(mesh);scenerySites.push(mesh);
+ return mesh;
+}
+function scenicBeam(parent,a,b,r,material){
+ const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),axis=end.clone().sub(start);
+ const center=start.lerp(end,.5),mesh=cylinder(parent,r,axis.length(),material,center.x,center.y,center.z);
+ mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize());
+}
+function scenicBench(g,x,z){
+ for(const dx of [-.27,.27]){
+  cube(g,.065,.22,.31,colors.teal,x+dx,.13,z);
+  cube(g,.055,.45,.055,colors.teal,x+dx,.245,z-.125);
+ }
+ for(const dz of [-.085,.045,.165])cube(g,.76,.044,.094,colors.oak,x,.255,z+dz);
+ for(const y of [.37,.46])cube(g,.76,.065,.04,colors.oak,x,y,z-.10);
+}
+function flowerBed(g,x,z){
+ cube(g,.84,.13,.34,colors.clay,x,.065,z);
+ cube(g,.76,.025,.27,colors.soil,x,.139,z);
+ for(let i=0;i<5;i++){
+  const dx=x+(i-2)*.137,dz=z+(i%2-.5)*.08,h=.23+(i%3)*.038;
+  cylinder(g,.014,h-.14,colors.leaf,dx,(h+.14)/2,dz);
+  ambientBall(g,.064,i%2?colors.cream:colors.brass,dx,h,dz,1,.67,1);
+ }
+}
+function produceMarket(g){
+ cube(g,2.55,.075,1.62,colors.paving,0,.0375,0);
+ for(const x of [-.86,.86])for(const z of [-.48,.5])cube(g,.069,1.24,.069,colors.teal,x,.68,z);
+ for(let i=0;i<9;i++){
+  const x=(i-4)*.222,mat=i%2?colors.cream:colors.clay;
+  cube(g,.223,.052,1.25,mat,x,1.29,0).rotation.x=.12;
+  cube(g,.222,.135,.035,mat,x,1.158,.62);
+ }
+ cube(g,1.77,.34,.56,colors.oak,0,.27,.18);
+ for(let i=0;i<3;i++){
+  const x=(i-1)*.54;
+  cube(g,.51,.12,.46,colors.soil,x,.49,.18);
+  for(const dz of [-.22,.22])cube(g,.53,.125,.035,colors.brass,x,.53,.18+dz);
+  for(const dx of [-.24,.24])cube(g,.035,.125,.45,colors.brass,x+dx,.53,.18);
+  for(const dx of [-.15,0,.15])for(const dz of [-.09,.09])
+   ambientBall(g,.076,[colors.berry,colors.brass,colors.leaf][i],x+dx,.603,.18+dz,1,.88,1);
+ }
+}
+function busShelter(g){
+ cube(g,2.45,.09,1.22,colors.paving,0,.045,0);
+ for(const x of [-.82,.57]){
+  cube(g,.065,1.32,.065,colors.teal,x,.72,-.35);
+  scenicBeam(g,[x,1.02,-.35],[x,1.31,.28],.027,colors.teal);
+ }
+ cube(g,1.66,.37,.06,colors.cream,-.12,.63,-.36);
+ cube(g,1.84,.076,1.04,colors.teal,-.12,1.39,-.02).rotation.x=-.07;
+ scenicBench(g,-.14,-.12);
+ cylinder(g,.028,1.33,colors.teal,.99,.75,.22);
+ const disc=cylinder(g,.157,.051,colors.clay,.99,1.45,.22);disc.rotation.x=Math.PI/2;
+ cube(g,.189,.048,.059,colors.cream,.99,1.45,.22);
+ cube(g,.22,.32,.055,colors.cream,.99,.91,.22);
+ for(let i=0;i<4;i++)cube(g,.15,.013,.01,colors.navy,.99,1-i*.059,.251);
+}
+function playPark(g){
+ cube(g,2.9,.066,1.54,colors.grass,0,.033,0);
+ cube(g,1.72,.055,.78,colors.paving,-.36,.091,.08);
+ for(const z of [-.22,.25]){
+  cube(g,.059,.79,.059,colors.teal,-.87,.51,z);
+  scenicBeam(g,[-1.19,.12,z],[-.94,.93,z],.027,colors.teal);
+ }
+ for(let i=0;i<5;i++)scenicBeam(g,[-1.16+i*.045,.21+i*.15,-.22],[-1.16+i*.045,.21+i*.15,.25],.026,colors.oak);
+ cube(g,.40,.07,.53,colors.brass,-.75,.87,.015);
+ // Side profile includes a level entry and a curved run-out.
+ const chute=new THREE.Shape();chute.moveTo(-.58,.905);chute.bezierCurveTo(-.30,.91,-.04,.225,.24,.213);
+ chute.lineTo(.44,.213);chute.lineTo(.44,.173);chute.lineTo(.24,.173);chute.bezierCurveTo(-.06,.181,-.33,.86,-.58,.86);chute.closePath();
+ const slide=new THREE.Mesh(new THREE.ExtrudeGeometry(chute,{depth:.43,bevelEnabled:false,curveSegments:14}),colors.clay);
+ slide.position.z=-.20;g.add(slide);
+ for(const z of [-.23,.26])scenicBeam(g,[-.94,1.13,z],[-.58,1.13,z],.025,colors.brass);
+ for(const z of [-.23,.26])for(const x of [-.94,-.58])scenicBeam(g,[x,.88,z],[x,1.13,z],.022,colors.teal);
+ scenicBench(g,.91,-.26);flowerBed(g,.91,.41);
+}
+let millSails;
+function millFarm(g){
+ cube(g,2.95,.08,1.94,colors.grass,0,.04,0);
+ const tower=new THREE.Mesh(new THREE.CylinderGeometry(.35,.53,1.45,12),colors.cream);tower.position.set(-.64,.805,-.08);g.add(tower);
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.49,.51,12),colors.navy);cap.position.set(-.64,1.78,-.08);g.add(cap);
+ cube(g,.21,.43,.095,colors.oak,-.64,.30,.409);
+ for(let row=0;row<4;row++){
+  const x=.08+row*.34;cube(g,.24,.07,1.55,colors.soil,x,.115,0);
+  for(let j=0;j<7;j++)ambientBall(g,.09,row%2?leafMats[0]:leafMats[2],x,.19,(j-3)*.216,1,.86,1);
+ }
+ const axle=cylinder(g,.078,.38,colors.navy,-.64,1.46,.42);axle.rotation.x=Math.PI/2;
+}
+function installMillSails(site){
+ const blades=new THREE.Group();
+ for(let i=0;i<4;i++){
+  const blade=new THREE.Group();blade.rotation.z=i*Math.PI/2;blades.add(blade);
+  cube(blade,.042,.96,.042,colors.oak,0,.49,0);
+  cube(blade,.174,.57,.022,colors.cream,.085,.645,0);
+  for(let n=0;n<4;n++)cube(blade,.185,.018,.027,colors.oak,.086,.40+n*.15,.014);
+ }
+ millSails=new THREE.Mesh(bakeScenicParts(blades),scenicPaint);millSails.castShadow=true;
+ millSails.position.set(-.64,1.46,.61);site.add(millSails);
+}
+installScenery('青果の直売所',-9.05,-4.38,1.18,produceMarket);
+installScenery('花壇とすべり台の公園',3.95,9.12,Math.PI,playPark);
+installScenery('沿線のバス停',9.02,3.18,-1.46,busShelter);
+installMillSails(installScenery('風車の畑',-.97,-9.26,.22,millFarm));
+for(const m of Object.values(colors))m.dispose();
 
 // Ver.0.3: bridges, tunnel, crossing. Decorative meshes never enter clickable list.
 const stone=new THREE.MeshStandardMaterial({color:0xd8b785,roughness:.84});
@@ -820,23 +967,7 @@ function crossingFrame(){
    cube(frame,.094,.014,.118,mats.black,x+side*.062,.813,z+offset);
   }
  }
- frame.updateMatrixWorld(true);
- const xyz=[],normals=[],rgb=[],v=new THREE.Vector3(),normalMatrix=new THREE.Matrix3();
- frame.traverse(mesh=>{
-  if(!mesh.isMesh)return;
-  const geo=mesh.geometry,p=geo.attributes.position,n=geo.attributes.normal,col=mesh.material.color;
-  normalMatrix.getNormalMatrix(mesh.matrixWorld);
-  for(let j=0;j<(geo.index?.count??p.count);j++){
-   const i=geo.index?geo.index.getX(j):j;
-   v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);xyz.push(v.x,v.y,v.z);
-   v.fromBufferAttribute(n,i).applyNormalMatrix(normalMatrix);normals.push(v.x,v.y,v.z);
-   rgb.push(col.r,col.g,col.b);
-  }
-  disposeGeometry(mesh);
- });
- const geo=new THREE.BufferGeometry();
- for(const [name,data] of [['position',xyz],['normal',normals],['color',rgb]])geo.setAttribute(name,new THREE.Float32BufferAttribute(data,3));
- sharedToyGeometry.add(geo);crossingFrameGeometry=geo;return geo;
+ crossingFrameGeometry=bakeScenicParts(frame);return crossingFrameGeometry;
 }
 function addCrossing(x,y,parent=deco){
  const g=moduleRoot(x,y,parent),c={x,y,g,arms:[],lamps:[],closed:0,blocked:false,warningTime:0};crossings.push(c);
@@ -2829,6 +2960,7 @@ updateDaylight();let lastDaylightCheck=0;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDaylight();else quietRailAudio();});
 window.addEventListener('pageshow',()=>updateDaylight());
 function tickScenery(dt,now){
+ millSails.rotation.z=(millSails.rotation.z+dt*.44)%(2*Math.PI);
  for(const t of ambientTrees){
   const sway=Math.sin(now*.00055+t.phase)*.08;
   t.g.rotation.z=sway*.14;
