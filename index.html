@@ -186,6 +186,8 @@ body.transferring #cameraControls{display:none!important}
 #transferTargets .toy-star{position:absolute;pointer-events:none;color:#ffdf65;font-size:24px;text-shadow:0 1px 2px #7a4b24;transform:translate(-50%,-50%);animation:toy-burst .68s ease-out both}
 @keyframes toy-pulse{50%{border-color:#fff;box-shadow:0 0 16px #fff0a7b0}}
 @keyframes toy-burst{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(35deg) scale(1.15)}}
+#transferTargets .passenger-touch,#transferTargets .passenger-touch:active{border:0;outline:0;background:transparent;box-shadow:none;animation:none;border-radius:8px}
+#transferTargets .passenger-touch:focus-visible{outline:2px solid white;box-shadow:0 0 0 4px #315f79}
 @media(prefers-reduced-motion:reduce){#transferTargets .toy-touch{animation:none}}
 
 /* v3.1.5: optional controls in one normally closed wooden drawer. */
@@ -316,7 +318,7 @@ body.driving #exitDrive:focus-visible{outline:3px solid #f7faf2;outline-offset:2
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.js"}}</script>
 </head>
-<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.20.2</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 94"><circle cx="50" cy="49" r="46" fill="#172421" stroke="#839184" stroke-width="2"/><path d="M21.4 65.5L15.4 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">0</text><path d="M15.2 58.3L11.4 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M17.0 49.0L10.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M15.2 39.7L11.4 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M21.4 32.5L15.4 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">20</text><path d="M24.5 23.5L21.7 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M33.5 20.4L30.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M40.7 14.2L39.6 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M50.0 16.0L50.0 9.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="50.0" y="26.0" fill="#e7e9db" text-anchor="middle" font-size="9">40</text><path d="M59.3 14.2L60.4 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M66.5 20.4L70.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M75.5 23.5L78.3 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 32.5L84.6 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">60</text><path d="M84.8 39.7L88.6 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M83.0 49.0L90.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M84.8 58.3L88.6 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 65.5L84.6 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">80</text><text x="50" y="72" fill="#cad8c9" font-size="8" text-anchor="middle">km/h</text><path id="speedNeedle" d="M48 52 50 11 52 52Z" fill="#ffb776"/><circle cx="50" cy="49" r="4" fill="#a2aea1"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b data-notch="-3">B3</b><b data-notch="-2">B2</b><b data-notch="-1">B1</b><b data-notch="0">N</b><b data-notch="1">P1</b><b data-notch="2">P2</b><b data-notch="3">P3</b></div><div id="leverRail"></div><div id="leverHandle"></div></div><output id="notchValue">P1 力行</output></div><div id="cabRight"><span class="lamp" id="doorLamp">戸閉</span><span class="lamp" id="brakeLamp">制動</span><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
+<body><div id="world"></div><div id="ui"><div id="title">あおの 3D おとどけでんしゃ <small style="font-size:.65em">v3.21.0</small></div></div><div id="msg">せんろを タッチして つなげよう！</div><div id="mode"><button id="puzzleMode" class="active" aria-label="せんろパズル">🧩</button><button id="freeMode" aria-label="じぶんでつくる">🛠️</button></div><div id="tools"><button data-tool="straight" aria-label="まっすぐ">🛤️</button><button data-tool="curve" aria-label="カーブ">↪️</button><button data-tool="branch" aria-label="ぶんき">🔀</button><button data-tool="station" aria-label="えき">🚉</button><button data-tool="bridge" aria-label="はし">🌉</button><button data-tool="tunnel" aria-label="トンネル">⛰️</button><button data-tool="crossing" aria-label="踏切">🚧</button><button data-tool="river" aria-label="かわ"></button><button data-tool="road" aria-label="どうろ"></button><button data-tool="meadow" aria-label="くさはら"></button><button data-tool="house" aria-label="おうち"></button></div><div id="features">9×9 ひろびろフィールド　🚆 ほんかくしゃりょう　🏞️ ほんかくちけい　🌉 はし　⛰️ トンネル</div><div id="missionPanel"><div id="missionPicker"><button id="passengerMission" class="active" aria-label="おきゃく">🧒</button><button id="cargoMission" aria-label="にもつ">📦</button></div><div id="missionProgress" aria-live="polite">🚉 せんろを つなごう！</div></div><div id="missionBanner" aria-live="polite"></div><div id="deliveryDots" aria-label="おとどけのこり"></div><div id="fleetPicker"><button id="fleetToggle" type="button" data-fleet="red" aria-label="車両を選ぶ" aria-expanded="false"></button><div id="fleetChoices" hidden><button type="button" data-fleet="red" aria-label="京急1000形風" aria-pressed="true"></button><button type="button" data-fleet="yellow" aria-label="ハッピーイエロートレイン風" aria-pressed="false"></button><button type="button" data-fleet="blue" aria-label="ブルースカイトレイン風" aria-pressed="false"></button></div></div><div id="cameraControls"><button id="zoomIn" aria-label="カメラを拡大">🔍➕</button><button id="zoomOut" aria-label="カメラを縮小">🔍➖</button><button id="cameraReset" aria-label="カメラの位置を元に戻す">🏠</button><button id="viewToggle" type="button" aria-label="運転士の視点に切り替える" aria-pressed="false">👀</button><button id="soundToggle" aria-label="発車ベルのオンオフ" aria-pressed="true">🔔</button></div><div id="hint">🔔 おきゃくさんが のったら はっしゃベル！<br>👆 タップ：せんろを回す<br>☝️ スライド：カメラを回す　✌️ 2本指：拡大・縮小 / 移動</div><div id="bottom"><button id="reset" aria-label="あたらしい コース">🔀</button><button id="run" aria-label="はっしゃ">🚦▶️</button></div><div id="drivePanel" aria-label="でんしゃのうんてんだい"><div id="cabLayout"><div id="driveHeader"><svg id="speedDial" aria-hidden="true" viewBox="0 0 100 94"><circle cx="50" cy="49" r="46" fill="#172421" stroke="#839184" stroke-width="2"/><path d="M21.4 65.5L15.4 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">0</text><path d="M15.2 58.3L11.4 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M17.0 49.0L10.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M15.2 39.7L11.4 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M21.4 32.5L15.4 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="27.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">20</text><path d="M24.5 23.5L21.7 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M33.5 20.4L30.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M40.7 14.2L39.6 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M50.0 16.0L50.0 9.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="50.0" y="26.0" fill="#e7e9db" text-anchor="middle" font-size="9">40</text><path d="M59.3 14.2L60.4 10.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M66.5 20.4L70.0 14.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M75.5 23.5L78.3 20.7" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 32.5L84.6 29.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="39.0" fill="#e7e9db" text-anchor="middle" font-size="9">60</text><path d="M84.8 39.7L88.6 38.6" stroke="#e0e8d6" stroke-width="1.6"/><path d="M83.0 49.0L90.0 49.0" stroke="#e0e8d6" stroke-width="1.6"/><path d="M84.8 58.3L88.6 59.4" stroke="#e0e8d6" stroke-width="1.6"/><path d="M78.6 65.5L84.6 69.0" stroke="#e0e8d6" stroke-width="1.6"/><text x="72.5" y="65.0" fill="#e7e9db" text-anchor="middle" font-size="9">80</text><text x="50" y="72" fill="#cad8c9" font-size="8" text-anchor="middle">km/h</text><path id="speedNeedle" d="M48 52 50 11 52 52Z" fill="#ffb776"/><circle cx="50" cy="49" r="4" fill="#a2aea1"/></svg><span id="driveSpeed">0%</span><span id="driveStatus"></span></div><div id="masterArea"><div id="masterLever" role="slider" tabindex="0" aria-label="マスコン" aria-orientation="vertical" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="1" aria-valuetext="ゆっくり"><div id="notches" aria-hidden="true"><b data-notch="-3">B3</b><b data-notch="-2">B2</b><b data-notch="-1">B1</b><b data-notch="0">N</b><b data-notch="1">P1</b><b data-notch="2">P2</b><b data-notch="3">P3</b></div><div id="leverRail"></div><div id="leverHandle"></div></div><output id="notchValue">P1 力行</output></div><div id="cabRight"><span class="lamp" id="doorLamp">戸閉</span><span class="lamp" id="brakeLamp">制動</span><button type="button" id="exitDrive" aria-label="もどる">↩️<span>もどる</span></button></div></div></div><div id="transferPanel" hidden aria-label="のりおり"></div><div id="error"></div>
 <script>
 window.__aoLoaded=false;
 window.addEventListener('error',function(e){const el=document.getElementById('error');el.style.display='block';el.textContent='ゲームの読み込みエラー：'+(e.message||'通信を確認して再読み込みしてください');});
@@ -1407,7 +1409,7 @@ function positionCouplers(){updateConnections(trainCars,couplers);}
 function motionEase(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);}
 let doorOpening=0;
 function setDoorOpening(value){
- doorOpening=THREE.MathUtils.clamp(value,0,1);
+ doorOpening=THREE.MathUtils.clamp(value,0,1);boardingPlate.visible=doorOpening>.85&&(boardingGroup.visible||!!transfer?.layout);
  for(const door of slidingDoors)door.panel.position.z=door.baseZ+door.sign*.18*motionEase(doorOpening);
 }
 // Two small, fully 3D passengers walk from the temporary platform into the train.
@@ -1425,40 +1427,86 @@ const platformGroup=new THREE.Group();scene.add(platformGroup);
 cube(platformGroup,.72,.16,1.34,stone,0,.10,0);
 for(const z of [-.54,.54])cube(platformGroup,.08,.31,.08,mats.yellow,.25,.32,z);
 function hideBoarding(){boardingGroup.visible=false;platformGroup.visible=false;setDoorOpening(0)}
-function setupBoarding(){
- // The temporary platform is parallel to the stopped leading car.
- const car=trainCars[0];car.updateMatrixWorld(true);
- const stop=missionStops[missionNext];const model=freeDecor.get(key(stop.x,stop.y))?.model;const side=model&&Math.cos(model.rotation.y-car.rotation.y)<0?-1:1;boardingGroup.userData.side=side;const at=car.localToWorld(new THREE.Vector3(side*.69,0,0));
- boardingGroup.userData.deckOffset=model?.userData.localStop?(.564-at.y)/.72:0;
- boardingGroup.position.copy(at);boardingGroup.rotation.y=car.rotation.y;
- platformGroup.position.copy(car.localToWorld(new THREE.Vector3(.90,.01,0)));
- platformGroup.rotation.y=car.rotation.y;
- boardingGroup.scale.setScalar(.72);boardingGroup.visible=missionType==='passenger';platformGroup.visible=false;
- for(let i=0;i<boardingPeople.length;i++){
-  boardingPeople[i].visible=true;
-  boardingPeople[i].position.set(0,-.035,(i-1)*.39);
+// Plan in station and carriage coordinates while stopped. The narrow platform
+// and the car can face opposite directions, including at the terminus.
+const boardingPlate=new THREE.Mesh(new THREE.BoxGeometry(1,.014,.16),steel);
+boardingPlate.visible=false;
+function fitBoardingPlate(layout){
+ const [edge,sill]=layout.paths[0].slice(-3);
+ layout.car.add(boardingPlate);
+ const delta=edge.clone().sub(sill),span=Math.hypot(delta.x,delta.z);
+ boardingPlate.scale.x=delta.length()+.016;
+ boardingPlate.rotation.order='YXZ';boardingPlate.rotation.set(0,-Math.atan2(delta.z,delta.x),Math.atan2(delta.y,span),'YXZ');
+ boardingPlate.position.copy(sill).lerp(edge,.5);boardingPlate.position.y-=.007;
+ boardingPlate.visible=false;
+}
+function passengerStop(station){
+ const start=station===startStation,modern=start?aonoStationReady:station.userData.localStop||station.userData.terminal;
+ const deck=modern ? .564 : .225, lane=start&&modern?1.03:.69, edge=start&&!modern?.615:.56;
+ const toWorld=(x,y,z)=>station.localToWorld(new THREE.Vector3(x,y,z));
+ const center=toWorld(lane,deck,0);
+ let best=null;
+ for(const [index,car] of trainCars.entries()){
+  const side=Math.sign(car.worldToLocal(center.clone()).x)||1;
+  const doors=importedCars[index]?.doors.filter(d=>d.side===side&&d.sign===1);
+  const entries=doors?.map(d=>new THREE.Vector3(d.base.x,.3848,d.base.z-.0374))||[new THREE.Vector3(side*.4,bodyY(.46),0)];
+  for(const sill of entries){
+   const world=car.localToWorld(sill.clone()),local=station.worldToLocal(world.clone());
+   const score=world.distanceToSquared(center)+Math.max(0,Math.abs(local.z)-.62)*4;
+   if(!best||score<best.score)best={car,side,sill,local,score};
+  }
  }
- setDoorOpening(0);
+ const {car,side,sill,local}=best;
+ const onDeck=(x,z)=>car.worldToLocal(toWorld(x,deck,z));
+ const z=THREE.MathUtils.clamp(local.z,start&&modern?-3.30:-.69,.69);
+ const edgePoint=onDeck(edge,z);
+ const inside=sill.clone();inside.x-=side*.14;
+ const paths=[0,1,2].map(i=>{
+  const wait=onDeck(lane,[-.53,.23,.55][i]);
+  const aisle=start&&modern ? .86 : .645;
+  return [wait,onDeck(aisle,[-.53,.23,.55][i]),onDeck(aisle,z),edgePoint,sill,inside];
+ });
+ return {car,side,paths};
+}
+function passengerWalk(points){
+ const segments=[];let length=0;
+ for(let i=1;i<points.length;i++){
+  const from=points[i-1],to=points[i],distance=from.distanceTo(to);
+  if(distance<.001)continue;
+  const heading=Math.atan2(to.x-from.x,to.z-from.z);
+  segments.push({from,to,distance,heading,start:length});length+=distance;
+ }
+ return {segments,length};
+}
+function sampleWalk(path,q){
+ const distance=path.length*THREE.MathUtils.clamp(q,0,1);
+ const s=path.segments.find(p=>distance<p.start+p.distance)||path.segments[path.segments.length-1];
+ const fraction=THREE.MathUtils.clamp((distance-s.start)/s.distance,0,1);
+ const idx=path.segments.indexOf(s),prev=path.segments[Math.max(0,idx-1)].heading;
+ const turn=Math.atan2(Math.sin(s.heading-prev),Math.cos(s.heading-prev));
+ return {position:s.from.clone().lerp(s.to,fraction),heading:prev+turn*motionEase(Math.min(1,(distance-s.start)/.055)),phase:distance*32};
+}
+
+function setupBoarding(){
+ const stop=missionStops[missionNext],station=freeDecor.get(key(stop.x,stop.y))?.model||puzzleMidStation;
+ const layout=passengerStop(station);fitBoardingPlate(layout);
+ boardingGroup.userData.walks=layout.paths.map(passengerWalk);
+ boardingGroup.position.copy(layout.car.getWorldPosition(new THREE.Vector3()));
+ boardingGroup.quaternion.copy(layout.car.getWorldQuaternion(new THREE.Quaternion()));
+ boardingGroup.visible=true;platformGroup.visible=false;
+ for(const p of boardingPeople)p.scale.setScalar(.51);
+ updateBoarding(0);
 }
 function updateBoarding(t){
- // 0..1: doors open; 1..3.5: the passengers board in sequence; 3.5..4.5: doors close.
- if(missionType!=='passenger')return;
- const open=t<1?t:t<3.5?1:1-(t-3.5);
- setDoorOpening(open);
- const car=trainCars[0];car.updateMatrixWorld(true);
- for(let i=0;i<boardingPeople.length;i++){
-  const p=boardingPeople[i];const begin=1+i*.72;
-  const q=THREE.MathUtils.clamp((t-begin)/1.05,0,1);
-  if(familyBoarding[i]){
-   p.rotation.y=Math.atan2(-boardingGroup.userData.side,.42*(1-q));
-   poseBackpackChild(familyBoarding[i],q*Math.PI*5,Math.sin(q*Math.PI),i===0?1-THREE.MathUtils.smoothstep(q,0,.35):0,t);
-  }
-  if(gameMode==='puzzle'){p.position.x=-(boardingGroup.userData.side||1)*.67*(1-q);p.position.z=-.20;p.position.y=-.035+.018*Math.abs(Math.sin(t*17));p.visible=i===0&&t>=1;continue;}
-  p.position.x=-(boardingGroup.userData.side||1)*.67*q;
-  p.position.z=((i-1)*.39)*(1-q);
-  p.position.y=-.035+(boardingGroup.userData.deckOffset||0)*(1-q)+(q>0&&q<1?.018*Math.abs(Math.sin(t*17)):0);
-  p.visible=q<.92;
- }
+ if(missionType!=='passenger'||!boardingGroup.visible)return;
+ setDoorOpening(t<1?t:t<5?1:6-t);
+ boardingPeople.forEach((p,i)=>{
+  const path=boardingGroup.userData.walks[i];
+  const q=THREE.MathUtils.clamp((t-1-i*.94)/1.65,0,1);
+  const step=sampleWalk(path,q);
+  p.position.copy(step.position);p.rotation.y=step.heading;p.visible=q<1;
+  if(familyBoarding[i])poseBackpackChild(familyBoarding[i],step.phase,Math.min(1,q*12,(1-q)*12),0,t);
+ });
 }
 hideBoarding();
 const carSpacing=1.37;
@@ -2030,16 +2078,40 @@ function poseBackpackChild(r,phase,strength,point,age){
  r.arm.rotation.z=-.10*point;
  r.head.rotation.y=-.10*point;
  r.head.rotation.x=-.095*point+.025*Math.sin(age*2);
- r.model.position.y=-Math.abs(step)*.003;
+ const sample=THREE.MathUtils.clamp(step/.021+20,0,40),lo=Math.floor(sample);
+ r.model.position.y=-r.model.scale.y*THREE.MathUtils.lerp(r.soles[lo],r.soles[Math.min(40,lo+1)],sample-lo);
+}
+// Sample the lowest shoe vertex under leg rotation once per family model.
+function soleHeights(model){
+ model.updateMatrixWorld(true);
+ const inverse=model.matrixWorld.clone().invert(),points=[];
+ for(const [name,sign] of [['LegLeft',1],['LegRight',-1]]){
+  const leg=model.getObjectByName(name),pivot=leg.getWorldPosition(new THREE.Vector3()).applyMatrix4(inverse);
+  leg.traverse(mesh=>{
+   if(!mesh.isMesh)return;
+   const transform=new THREE.Matrix4().multiplyMatrices(inverse,mesh.matrixWorld);
+   const attr=mesh.geometry.attributes.position,v=new THREE.Vector3();
+   for(let j=0;j<attr.count;j++){
+    v.fromBufferAttribute(attr,j).applyMatrix4(transform);
+    if(v.y<.09)points.push([pivot.y,v.y-pivot.y,(v.z-pivot.z)*sign]);
+   }
+  });
+ }
+ return Array.from({length:41},(_,i)=>{
+  const a=(i-20)*.021,c=Math.cos(a),sn=Math.sin(a);
+  let y=Infinity;for(const [hip,dy,dz] of points)y=Math.min(y,hip+c*dy-sn*dz);
+  return Number.isFinite(y)?y:0;
+ });
 }
 async function installFamilyMember(i,data){
  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.185.0/examples/jsm/loaders/GLTFLoader.js');
  const raw=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
  const {scene:template}=await new GLTFLoader().parseAsync(raw.buffer,'');
  template.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const soles=soleHeights(template);
  function fit(parent,scale){
   const model=template.clone(true);model.scale.setScalar(scale);
-  const rig={model,other:model.getObjectByName('StrapArm'),arm:model.getObjectByName('PointArm'),head:model.getObjectByName('Head'),left:model.getObjectByName('LegLeft'),right:model.getObjectByName('LegRight')};
+  const rig={model,soles,other:model.getObjectByName('StrapArm'),arm:model.getObjectByName('PointArm'),head:model.getObjectByName('Head'),left:model.getObjectByName('LegLeft'),right:model.getObjectByName('LegRight')};
   for(const c of parent.children)c.visible=false;
   parent.add(model);return rig;
  }
@@ -2074,9 +2146,10 @@ function transferSide(loc){
  if(model){const platform=model.localToWorld(new THREE.Vector3(.68,0,0));const local=car.worldToLocal(platform);if(Math.abs(local.x)>.12)return Math.sign(local.x);}
  return 1;
 }
-function localPoint(x,y,z){const car=trainCars[0];car.updateWorldMatrix(true,false);return car.localToWorld(new THREE.Vector3(x,y,z));}
+function localPoint(x,y,z){const car=transfer?.layout?.car||trainCars[0];car.updateWorldMatrix(true,false);return car.localToWorld(new THREE.Vector3(x,y,z));}
 function slotHome(i){
  const t=transfer;
+ if(t.layout){const path=t.layout.paths[i];return (t.phase==='load'?path[0]:path[path.length-1]).clone();}
  // Ver.3.1.4: keep waiting passengers/cargo clearly outside the carriage.
  // Line them up beside the door instead of spreading them toward the cab.
  if(t.phase==='load'&&aonoStationReady&&t.loc?.x===0&&t.loc?.y===3)return new THREE.Vector3(t.side*1.05,.564-trainCars[0].position.y,(i-1)*.39);
@@ -2086,6 +2159,7 @@ function slotHome(i){
 }
 function slotDestination(i){
  const t=transfer;
+ if(t.layout){const path=t.layout.paths[i];return (t.phase==='load'?path[path.length-1]:path[0]).clone();}
  if(t.phase==='goal'&&t.loc){
   const root=freeDecor.get(key(t.loc.x,t.loc.y))?.model;
   if(root?.userData.terminal)return trainCars[0].worldToLocal(root.localToWorld(new THREE.Vector3(.685,.564,(i-1)*.36)));
@@ -2099,20 +2173,20 @@ function slotDestination(i){
   ? new THREE.Vector3(t.side*.22,bodyY(.535),0)
   : new THREE.Vector3(t.side*1.34,-.11,((i-1)*.42));
 }
-function figureAt(i,v){const f=transferFigures[i];f.g.position.copy(localPoint(v.x,v.y,v.z));f.g.rotation.y=trainCars[0].rotation.y+(transfer.side>0?-Math.PI/2:Math.PI/2)+(transfer.phase==='load'?0:Math.PI);if(f.childRig&&transfer.phase==='load')f.g.rotation.y=trainCars[0].rotation.y+Math.atan2(-transfer.side,.56);
+function figureAt(i,v){const f=transferFigures[i];f.g.position.copy(localPoint(v.x,v.y,v.z));if(transfer.layout){f.g.rotation.y=transfer.layout.car.rotation.y+Math.atan2(-transfer.side,0);return;}f.g.rotation.y=trainCars[0].rotation.y+(transfer.side>0?-Math.PI/2:Math.PI/2)+(transfer.phase==='load'?0:Math.PI);if(f.childRig&&transfer.phase==='load')f.g.rotation.y=trainCars[0].rotation.y+Math.atan2(-transfer.side,.56);
  else if(f.imported&&missionType==='passenger'&&!transfer.anim&&!transferDrag&&transfer.phase==='load')f.g.rotation.y+=Math.PI;}
 function projectToy(v){camera.updateMatrixWorld();const p=v.clone().project(camera);return {x:(p.x+1)*innerWidth*.5,y:(1-p.y)*innerHeight*.5,visible:p.z>=-1&&p.z<=1};}
-function markerPoint(i){const f=transferFigures[i];return f.g.position.clone().add(new THREE.Vector3(0,missionType==='cargo'?.16:.31,0));}
-function doorPoint(){const t=transfer;const d=t.phase==='load'?new THREE.Vector3(t.side*.45,bodyY(.65),0):new THREE.Vector3(t.side*1.04,.20,0);const station=t.loc&&freeDecor.get(key(t.loc.x,t.loc.y))?.model.userData;
+function markerPoint(i){const f=transferFigures[i];return f.g.position.clone().add(new THREE.Vector3(0,missionType==='cargo'?.16:.15,0));}
+function doorPoint(){const t=transfer;if(t.layout){const path=t.layout.paths[transferDrag?.i??t.slots[0]??0],v=t.phase==='load'?path[path.length-2]:path[0];return projectToy(localPoint(v.x,v.y+.14,v.z));}const d=t.phase==='load'?new THREE.Vector3(t.side*.45,bodyY(.65),0):new THREE.Vector3(t.side*1.04,.20,0);const station=t.loc&&freeDecor.get(key(t.loc.x,t.loc.y))?.model.userData;
  if((t.phase==='stop'&&station?.localStop)||(t.phase==='goal'&&station?.terminal))d.copy(slotDestination(t.slots[0]??1));
  return projectToy(localPoint(d.x,d.y,d.z));}
 function updateTransferTargets(){if(!transfer)return;for(const [i,b] of touchTargets){const p=projectToy(markerPoint(i));b.style.left=p.x+'px';b.style.top=p.y+'px';b.style.visibility=p.visible?'visible':'hidden';}if(destinationRing){const p=doorPoint();destinationRing.style.left=p.x+'px';destinationRing.style.top=p.y+'px';destinationRing.style.visibility=p.visible?'visible':'hidden';}}
 function toySound(complete=false){try{return toySoundImpl(complete);}catch(e){/* Optional audio must never interrupt gameplay. */}}
 function toySoundImpl(complete=false){if(!soundEnabled||!audioCtx||audioCtx.state!=='running')return;const at=audioCtx.currentTime;const tones=complete?[523,659,784,1047]:[660,880];tones.forEach((hz,i)=>{const t=at+i*.085,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.065,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.23);});}
 function toyBurst(p,complete){for(let i=0;i<(complete?12:7);i++){const star=document.createElement('span');star.className='toy-star';star.textContent=i%3===0?'✦':'★';star.style.left=p.x+'px';star.style.top=p.y+'px';const angle=i*2.39996,r=complete?68+10*(i%3):35+8*(i%3);star.style.setProperty('--dx',Math.cos(angle)*r+'px');star.style.setProperty('--dy',Math.sin(angle)*r+'px');transferTargets.append(star);star.addEventListener('animationend',()=>star.remove(),{once:true});setTimeout(()=>star.remove(),900);}}
-function focusTransfer(){const t=transfer;if(!transferCamera)transferCamera={orbit:{...orbit},target:cameraTarget.clone()};orbit.theta=trainCars[0].rotation.y+t.side*Math.PI/2+.12;orbit.phi=1.05;orbit.distance=innerWidth<innerHeight?Math.max(6.4,1.65/(Math.tan(49*Math.PI/360)*innerWidth/innerHeight)):5.5;cameraTarget.copy(localPoint(t.side*.68,.40,0));applyOrbit(true);transferLight.position.copy(localPoint(t.side*2,2,0));transferLight.intensity=2.8;}
-function dragToy(i,e){const d=transferDrag;if(!d||d.id!==e.pointerId||d.i!==i||!transfer||transfer.anim)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)<9&&!d.moved)return;d.moved=true;const origin=localPoint(d.home.x,d.home.y,d.home.z);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-origin.y);const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);const hit=r.ray.intersectPlane(plane,new THREE.Vector3());if(hit){const local=trainCars[0].worldToLocal(hit);local.x=transfer.side*THREE.MathUtils.clamp(transfer.side*local.x,.28,1.90);local.z=THREE.MathUtils.clamp(local.z,-1.25,1.25);local.y=d.home.y;d.current=local;figureAt(i,local);}e.preventDefault();}
-function makeToyTarget(i){const b=document.createElement('button');b.className='toy-touch';b.type='button';b.setAttribute('aria-label',(missionType==='cargo'?'にもつ':'おきゃくさん')+' '+(i+1)+(transfer.phase==='load'?'をのせる':'をおろす'));transferTargets.append(b);touchTargets.set(i,b);
+function focusTransfer(){const t=transfer;if(!transferCamera)transferCamera={orbit:{...orbit},target:cameraTarget.clone()};orbit.theta=(t.layout?.car||trainCars[0]).rotation.y+t.side*Math.PI/2+.12;orbit.phi=1.05;orbit.distance=innerWidth<innerHeight?Math.max(6.4,1.65/(Math.tan(49*Math.PI/360)*innerWidth/innerHeight)):5.5;cameraTarget.copy(localPoint(t.side*.68,.40,0));applyOrbit(true);transferLight.position.copy(localPoint(t.side*2,2,0));transferLight.intensity=2.8;}
+function dragToy(i,e){const d=transferDrag;if(!d||d.id!==e.pointerId||d.i!==i||!transfer||transfer.anim)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)<9&&!d.moved)return;d.moved=true;if(transfer.layout){e.preventDefault();return;}const origin=localPoint(d.home.x,d.home.y,d.home.z);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-origin.y);const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);const hit=r.ray.intersectPlane(plane,new THREE.Vector3());if(hit){const local=trainCars[0].worldToLocal(hit);local.x=transfer.side*THREE.MathUtils.clamp(transfer.side*local.x,.28,1.90);local.z=THREE.MathUtils.clamp(local.z,-1.25,1.25);local.y=d.home.y;d.current=local;figureAt(i,local);}e.preventDefault();}
+function makeToyTarget(i){const b=document.createElement('button');b.className=transfer.layout?'toy-touch passenger-touch':'toy-touch';b.type='button';b.setAttribute('aria-label',(missionType==='cargo'?'にもつ':'おきゃくさん')+' '+(i+1)+(transfer.phase==='load'?'をのせる':'をおろす'));transferTargets.append(b);touchTargets.set(i,b);
  b.onpointerdown=e=>{if(transferDrag||!transfer||transfer.age<.48||transfer.anim)return;e.preventDefault();unlockSound();const home=slotHome(i);transferDrag={id:e.pointerId,i,x:e.clientX,y:e.clientY,home,current:home.clone(),moved:false};b.setPointerCapture(e.pointerId);};
  b.onpointermove=e=>dragToy(i,e);
  b.onpointerup=e=>{const d=transferDrag;if(!d||d.id!==e.pointerId||d.i!==i)return;transferDrag=null;const p=doorPoint();if(!d.moved||Math.hypot(e.clientX-p.x,e.clientY-p.y)<85){tapTransfer(i,d.current);}else{figureAt(i,d.home);}e.preventDefault();};
@@ -2123,17 +2197,18 @@ function renderTransfer(){
  if(!transfer)return;const t=transfer;transferPanel.replaceChildren();for(const b of touchTargets.values())b.remove();touchTargets.clear();if(destinationRing)destinationRing.remove();destinationRing=null;
  const pending=t.slots.filter(i=>t.phase==='load'?!aboardSlots.has(i):aboardSlots.has(i));
  const visible=t.phase==='load'?pending:pending.slice(0,1);
- transferFigures.forEach((f,i)=>{f.g.visible=visible.includes(i)||t.anim?.i===i;f.person.visible=missionType==='passenger';f.crate.visible=missionType==='cargo';if(f.g.visible&&t.anim?.i!==i){figureAt(i,slotHome(i));f.g.scale.setScalar(t.phase==='load'?1:.75);f.legs.forEach(l=>l.rotation.x=0);f.arms.forEach(a=>a.rotation.x=0);passengerPose(f);}});
- if(t.left>0&&!t.anim){for(const i of visible)makeToyTarget(i);destinationRing=document.createElement('div');destinationRing.className='toy-destination';transferTargets.append(destinationRing);}
+ transferFigures.forEach((f,i)=>{const arrived=t.layout&&t.phase!=='load'&&t.slots.includes(i)&&deliveredSlots.has(i);
+ f.g.visible=visible.includes(i)||t.anim?.i===i||arrived;f.person.visible=missionType==='passenger';f.crate.visible=missionType==='cargo';if(f.g.visible&&t.anim?.i!==i){figureAt(i,arrived?slotDestination(i):slotHome(i));f.g.scale.setScalar(t.layout ? .51 : t.phase==='load'?1:.75);f.legs.forEach(l=>l.rotation.x=0);f.arms.forEach(a=>a.rotation.x=0);passengerPose(f);}});
+ if(t.left>0&&!t.anim){for(const i of visible)makeToyTarget(i);if(!t.layout){destinationRing=document.createElement('div');destinationRing.className='toy-destination';transferTargets.append(destinationRing);}}
  const back=transferButton('はじめの えきに もどる',getComputedStyle(document.getElementById('exitDrive')).getPropertyValue('--art'),()=>askBeforeReset('うんてんを やめる？',()=>document.getElementById('exitDrive').click()),'transfer-back');transferPanel.append(back);updateTransferTargets();
 }
 function beginTransfer(phase,loc){
  const slots=phase==='load'?[0,1,2]:[...aboardSlots].sort((a,b)=>a-b);const chosen=phase==='stop'?slots.slice(0,1):slots;
  transfer={phase,loc,slots:chosen,left:chosen.length,anim:null,side:transferSide(loc),age:0,goalDelay:0,departTime:null};currentSpeed=0;setDriveGear(-3);setCabView(false);setDoorOpening(0);
- document.body.classList.add('transferring');transferPanel.hidden=false;transferTargets.hidden=false;transferToys.visible=true;const model=loc?(loc.x===0&&loc.y===3?startStation:freeDecor.get(key(loc.x,loc.y))?.model):null;for(const o of model?.userData.transferHide||[]){transferHidden.push([o,o.visible]);o.visible=false;}focusTransfer();renderTransfer();if(chosen.length===0){if(phase==='goal')finishTransfer();else transfer.departTime=0;}
+ document.body.classList.add('transferring');transferPanel.hidden=false;transferTargets.hidden=false;transferToys.visible=true;const model=loc?(loc.x===0&&loc.y===3?startStation:freeDecor.get(key(loc.x,loc.y))?.model):null;if(model&&missionType==='passenger'){transfer.layout=passengerStop(model);transfer.side=transfer.layout.side;fitBoardingPlate(transfer.layout);}for(const o of model?.userData.transferHide||[]){transferHidden.push([o,o.visible]);o.visible=false;}focusTransfer();renderTransfer();if(chosen.length===0){if(phase==='goal')finishTransfer();else transfer.departTime=0;}
 }
 function tapTransfer(i,from){const t=transfer;if(!t||t.age<.48||t.anim||t.left===0||!t.slots.includes(i))return;if(t.phase==='load'?aboardSlots.has(i):!aboardSlots.has(i))return;
- unlockSound();t.anim={i,time:0,from:(from||slotHome(i)).clone(),to:slotDestination(i)};renderTransfer();toyHaptic(20);}
+ unlockSound();t.anim={i,time:0,from:(from||slotHome(i)).clone(),to:slotDestination(i)};if(t.layout){const points=t.layout.paths[i].slice();t.anim.walk=passengerWalk(t.phase==='load'?points:points.reverse());}renderTransfer();toyHaptic(20);}
 function tickTransfer(dt){const t=transfer;if(!t)return;t.age+=dt;
  if(t.departTime===null&&t.goalDelay===0)setDoorOpening(Math.min(1,t.age/.48));
  if(t.goalDelay>0){t.goalDelay-=dt;if(t.goalDelay<=0)finishTransfer();return;}
@@ -2146,15 +2221,17 @@ function tickTransfer(dt){const t=transfer;if(!t)return;t.age+=dt;
   return;
  }
  if(!t.anim){for(const i of touchTargets.keys()){const f=transferFigures[i];if(transferDrag?.i===i)continue;const v=slotHome(i);figureAt(i,v);f.arms[1].rotation.x=Math.sin(t.age*4+i)*.35;passengerPose(f,0,0,t.age+i);}updateTransferTargets();return;}
- const a=t.anim,f=transferFigures[a.i];a.time+=dt;const q=Math.min(1,a.time/.90);const ease=motionEase(q);const v=a.from.clone().lerp(a.to,ease);
- // Follow the open door, with a visible little step/hop over the sill.
- v.y+=Math.sin(Math.PI*q)*(missionType==='cargo'?.13:0);if(t.phase==='load')v.z=a.from.z*(1-motionEase(q*1.65));if(missionType==='passenger'){const step=t.phase==='load'?THREE.MathUtils.smoothstep(q,.65,.92):THREE.MathUtils.smoothstep(q,.08,.35);v.y=THREE.MathUtils.lerp(a.from.y,a.to.y,step);}figureAt(a.i,v);f.g.scale.setScalar(t.phase==='load'?1-.25*THREE.MathUtils.smoothstep(q,.35,.75):.75+.25*THREE.MathUtils.smoothstep(q,.15,.6));for(let j=0;j<2;j++){f.legs[j].rotation.x=Math.sin(q*22+j*Math.PI)*.60*Math.sin(Math.PI*q);f.arms[j].rotation.x=-f.legs[j].rotation.x*.7;}
- if(f.rig&&missionType==='passenger'){
- const strength=Math.min(1,q*7,(1-q)*7);passengerPose(f,q*Math.PI*6,strength,0);
- const dx=a.to.x-a.from.x,dz=a.to.z-a.from.z;
- if(Math.hypot(dx,dz)>.01){const target=trainCars[0].rotation.y+Math.atan2(dx,dz);const initial=f.childRig&&t.phase==='load'?trainCars[0].rotation.y+Math.atan2(-t.side,.56):trainCars[0].rotation.y+(t.side>0?-Math.PI/2:Math.PI/2)+(t.phase==='load'?Math.PI:Math.PI);const delta=Math.atan2(Math.sin(target-initial),Math.cos(target-initial));f.g.rotation.y=initial+delta*motionEase(Math.min(1,q/.19));}
+ const a=t.anim,f=transferFigures[a.i];a.time+=dt;const q=Math.min(1,a.time/(a.walk?Math.max(.95,a.walk.length/.50):.90));
+ if(a.walk){
+  const step=sampleWalk(a.walk,q);
+  figureAt(a.i,step.position);f.g.rotation.y=t.layout.car.rotation.y+step.heading;
+  f.g.scale.setScalar(.51);passengerPose(f,step.phase,Math.min(1,q*12,(1-q)*12),a.time);
+ }else{
+  const v=a.from.clone().lerp(a.to,motionEase(q));v.y+=Math.sin(Math.PI*q)*.13;
+  if(t.phase==='load')v.z=a.from.z*(1-motionEase(q*1.65));
+  figureAt(a.i,v);f.g.scale.setScalar(t.phase==='load'?1-.25*THREE.MathUtils.smoothstep(q,.35,.75):.75+.25*THREE.MathUtils.smoothstep(q,.15,.6));
  }
- if(q<1)return;passengerPose(f);const i=a.i;t.anim=null;f.g.visible=false;if(t.phase==='load')aboardSlots.add(i);else{aboardSlots.delete(i);deliveredSlots.add(i);}t.left--;deliveredCount=deliveredSlots.size;missionLoaded=aboardSlots.size>0;deliveryDots();updateMissionVisual();const p=projectToy(localPoint(t.side*.7,.78,0));toySound(t.left===0);toyHaptic(t.left===0?[18,45,22]:15);toyBurst(p,t.left===0);
+ if(q<1)return;passengerPose(f);const i=a.i;t.anim=null;f.g.visible=false;if(t.phase==='load')aboardSlots.add(i);else{aboardSlots.delete(i);deliveredSlots.add(i);}t.left--;deliveredCount=deliveredSlots.size;missionLoaded=aboardSlots.size>0;deliveryDots();updateMissionVisual();const p=projectToy(localPoint(t.side*.7,.78,0));toySound(t.left===0);toyHaptic(t.left===0?[18,45,22]:15);if(!t.layout)toyBurst(p,t.left===0);
  if(t.left===0){if(t.phase==='goal')t.goalDelay=.75;else t.departTime=0;renderTransfer();return;}renderTransfer();}
 function endTransferPanel(){transfer=null;clearToyStage();transferPanel.hidden=true;transferPanel.replaceChildren();document.body.classList.remove('transferring');setDoorOpening(0);}
 function resumeTransfer(){if(!playing||!transfer||transfer.left!==0||transfer.anim||transfer.phase==='goal'||transfer.departTime===null||transfer.departTime<2.20)return;endTransferPanel();setDriveGear(1);}
@@ -2278,7 +2355,7 @@ function prepareMission(){
 function onStationStop(){
  const stop=missionStops[missionNext];if(!stop)return;
  if(gameMode==='puzzle'){missionProps.visible=false;setDriveGear(-3);missionNext++;beginTransfer('stop',stop);return;}
- boardingClock=0;missionWait=missionType==='passenger'?4.5:2.5;missionLoaded=false;missionProps.visible=false;updateMissionVisual();if(missionType==='passenger')setupBoarding();
+ boardingClock=0;missionWait=missionType==='passenger'?6:2.5;missionLoaded=false;missionProps.visible=false;updateMissionVisual();if(missionType==='passenger')setupBoarding();
  const label=missionType==='cargo'?'📦 にもつを つみこみ！':'🧒 ドアが あいて のりこむよ！';
  showMissionBanner(missionType==='cargo'?'🚉 📦':'🚉 🧒',label,2);
  progressEl.textContent='② '+label;
