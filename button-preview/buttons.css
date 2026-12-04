@@ -1,0 +1,41 @@
+/* Skins apply only to the editable track palette and the reset/departure row. */
+body[data-design] :is(#tools,#bottom) button:focus-visible{outline:3px solid #285ebe;outline-offset:2px}
+body[data-design=wood] :is(#tools,#bottom) button{
+ background:repeating-linear-gradient(5deg,transparent 0 8px,#b97e321a 9px,transparent 11px),linear-gradient(155deg,#fff0bc,#e8b469);
+ border:2px solid #c58d47;border-radius:24%;box-shadow:inset 1px 2px 1px #fff2c9,inset -2px -3px 2px #bd834a,0 3px #925d31}
+body[data-design=wood] #tools button.active{background:linear-gradient(140deg,#edc785,#f6da9f)!important;outline:2px solid #6d9741;outline-offset:-4px;box-shadow:inset 0 3px 4px #97713e}
+body[data-design=wood] #tools button.active::after{top:auto;bottom:4px;background:#83ed40;box-shadow:0 0 5px #88da4d}
+body[data-design=wood] #bottom #run{border-radius:15px}
+body[data-design=wood] :is(#tools,#bottom) button::before{filter:drop-shadow(1px 2px 0 #875e39)}
+body[data-design=ticket] :is(#tools,#bottom) button{
+ --ink:#366886;background:repeating-linear-gradient(19deg,#fff3dc 0 3px,#f5e7cc 4px,#fff3dc 5px);
+ border:3px double var(--ink);border-radius:4px;box-shadow:none;
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.6px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 3px,#000 3.6px) right/51% 100% no-repeat;
+ mask:radial-gradient(circle at 0 50%,transparent 3px,#000 3.6px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 3px,#000 3.6px) right/51% 100% no-repeat}
+body[data-design=ticket] #tools button:nth-child(3n+2){--ink:#3a7150}body[data-design=ticket] #tools button:nth-child(3n){--ink:#99682c}
+body[data-design=ticket] :is(#tools,#bottom) button::before{filter:grayscale(1) sepia(.9) saturate(1.8) hue-rotate(153deg) contrast(1.25)}
+body[data-design=ticket] #tools button.active{background:#fff0cd!important;outline:none}
+body[data-design=ticket] #tools button.active::after{content:'✓';display:grid;place-items:center;color:#a53629;font:900 13px/1 system-ui;left:1px;top:1px;width:15px;height:15px;border:2px double #ad3e30;background:#fff0cf;transform:rotate(-14deg)}
+body[data-design=ticket] #bottom #run{--ink:#fff2d5;background:#b94b40;border-color:#782c27}
+body[data-design=shed] :is(#tools,#bottom) button{
+ border:3px solid #ab7953;border-top:6px solid #56887e;border-bottom:4px solid #966b4c;border-radius:8px 8px 3px 3px;
+ background:radial-gradient(ellipse 50% 95% at 50% 100%,#f5e5bf 80%,#c79567 84%,#be8357 88%,transparent 91%),repeating-linear-gradient(0deg,#bc7751 0 7px,#e1b289 8px 9px);
+ box-shadow:inset 0 2px #365f59,0 2px #6d513c}
+body[data-design=shed] #tools button.active{background:radial-gradient(ellipse at 50% 26%,#fffacf,#ffd77d 57%,#c58c58 87%)!important;outline:none}
+body[data-design=shed] #tools button.active::after{top:0;left:50%;transform:translateX(-50%);width:13px;height:5px;background:#fffab5;border-radius:0 0 8px 8px;border:0;box-shadow:0 2px 8px 2px #ffbf48}
+body[data-design=shed] #bottom #run{background:radial-gradient(ellipse 46% 115% at 50% 100%,#846247 65%,#f1d6ab 68% 77%,transparent 79%),repeating-linear-gradient(0deg,#c7865d 0 7px,#ebc69b 8px 9px)}
+body[data-design] #bottom #run.route-ready{outline:2px solid #4f8647;outline-offset:1px}
+body[data-design] :is(#tools,#bottom) button:active{transform:translateY(3px) scale(.94)}
+
+body[data-design=ticket] #tools button:nth-child(3n+2)::before{filter:grayscale(1) sepia(.9) saturate(1.9) hue-rotate(70deg) contrast(1.25)}
+body[data-design=ticket] #tools button:nth-child(3n)::before{filter:grayscale(1) sepia(1) saturate(2) contrast(1.25)}
+body[data-design=ticket] #bottom #run::before{filter:grayscale(1) brightness(1.55) sepia(.5)}
+body[data-design=wood] #bottom #run{background:linear-gradient(115deg,#efd09b,#ffe6ae,#e8c386)!important}
+body[data-design=ticket] #bottom #run{background:#b34a3d!important}
+body[data-design=shed] #bottom #run{background:repeating-linear-gradient(0deg,#bb7852 0 7px,#e6c399 8px 9px)!important}
+body[data-design] #bottom #run:not(.course-clear)::before{
+ width:100%;height:100%;max-height:57px;min-height:42px;
+ background-position:center;background-size:auto 100%;background-repeat:no-repeat;filter:none;mask:none}
+body[data-design=wood] #bottom #run:not(.course-clear)::before{background-image:url(wood-departure.webp)}
+body[data-design=ticket] #bottom #run:not(.course-clear)::before{background-image:url(ticket-departure.webp)}
+body[data-design=shed] #bottom #run:not(.course-clear)::before{background-image:url(shed-departure.webp)}
